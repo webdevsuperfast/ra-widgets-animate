@@ -50,3 +50,5 @@ wp-content/upgrade/
 # Miscellaneous
 .cache/
 .tmp/
+.agents/
+.phpactor.json
