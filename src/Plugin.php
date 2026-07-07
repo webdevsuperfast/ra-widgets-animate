@@ -649,7 +649,7 @@ class Plugin {
 				wp_enqueue_script( 'rawa-usal-js' );
 			}
 
-			wp_register_script( 'rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', array( 'jquery' ), RA_WIDGETS_ANIMATE_VERSION, true );
+			wp_register_script( 'rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', array(), RA_WIDGETS_ANIMATE_VERSION, true );
 			wp_enqueue_script( 'rawa-app-js' );
 
 			$threshold = get_option( 'rawa_usal_threshold', '10' );
@@ -723,7 +723,21 @@ class Plugin {
 			return;
 		}
 
-		wp_register_script( 'rawa-gutenberg-admin-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/js/gutenberg-admin.min.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-compose', 'wp-hooks' ), RA_WIDGETS_ANIMATE_VERSION, true );
-		wp_enqueue_script( 'rawa-gutenberg-admin-js' );
+		$handle = 'rawa-gutenberg-admin-js';
+		wp_register_script( $handle, plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/js/gutenberg-admin.min.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-compose', 'wp-hooks' ), RA_WIDGETS_ANIMATE_VERSION, true );
+
+		wp_add_inline_script(
+			$handle,
+			'var rawaBlockData = ' . wp_json_encode(
+				array(
+					'animations'   => Animations::get_list(),
+					'easing'       => Animations::get_easing(),
+					'animationMap' => Animations::get_map(),
+				)
+			) . ';',
+			'before'
+		);
+
+		wp_enqueue_script( $handle );
 	}
 }

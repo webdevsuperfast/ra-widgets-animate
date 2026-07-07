@@ -1,38 +1,41 @@
-(function($) {
-  var $disable;
-  switch (rawa_usal.disable) {
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof rawa_usal === "undefined") {
+    return;
+  }
+  if (!document.querySelector("[data-usal]")) {
+    return;
+  }
+  var disable = rawa_usal.disable;
+  var disableFn;
+  switch (disable) {
     case "phone":
-      $disable = "phone";
+      disableFn = "phone";
       break;
     case "mobile":
-      $disable = "mobile";
+      disableFn = "mobile";
       break;
     case "tablet":
-      $disable = "tablet";
+      disableFn = "tablet";
       break;
     case "custom":
-      $disable = function() {
-        var maxWidth = parseInt(rawa_usal.custom);
-        return window.innerWidth < maxWidth;
+      disableFn = function() {
+        return window.innerWidth < parseInt(rawa_usal.custom);
       };
       break;
     default:
-      $disable = false;
-      break;
+      disableFn = false;
   }
-  if ($disable && typeof $disable === "function" ? $disable() : $disable) {
+  if (disableFn && (typeof disableFn === "function" ? disableFn() : disableFn)) {
     return;
   }
-  window.USAL.config(
-    {
-      defaults: {
-        duration: parseInt(rawa_usal.duration),
-        delay: parseInt(rawa_usal.delay),
-        threshold: parseInt(rawa_usal.threshold),
-        easing: rawa_usal.easing
-      },
-      observersDelay: 50,
-      once: rawa_usal.once
-    }
-  );
-})(jQuery);
+  window.USAL.config({
+    defaults: {
+      duration: parseInt(rawa_usal.duration),
+      delay: parseInt(rawa_usal.delay),
+      threshold: parseInt(rawa_usal.threshold),
+      easing: rawa_usal.easing
+    },
+    observersDelay: 50,
+    once: rawa_usal.once
+  });
+});
