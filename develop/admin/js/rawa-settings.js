@@ -1,5 +1,5 @@
 (function ($) {
-	const $select   = $( "#rawa_aos_disable" );
+	const $select   = $( "#rawa_usal_disable" );
 	const $tableRow = $( ".form-table tbody tr:nth-child(6)" );
 
 	function updateVisibility() {

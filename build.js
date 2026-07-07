@@ -95,8 +95,12 @@ const builds = [
 		console.log( "Build completed" );
 	}
 
-	function watch() {
-		console.log( "Watch mode not implemented" );
+	async function watch() {
+		const watchers = builds.map( ( config ) =>
+			esbuild.context( config ).then( ( ctx ) => ctx.watch() )
+		);
+		await Promise.all( watchers );
+		console.log( "Watching for changes..." );
 	}
 
 	if (isWatch) {

@@ -2,15 +2,24 @@
 <ruleset name="RA Widgets Bundle">
     <description>Project PHPCS ruleset to enforce security and relax file-name/header rules for plugin header compatibility.</description>
 
+    <!-- Scan plugin root, src/, and uninstall.php -->
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>node_modules/*</exclude-pattern>
+    <exclude-pattern>admin/*</exclude-pattern>
+    <exclude-pattern>public/*</exclude-pattern>
+    <exclude-pattern>languages/*</exclude-pattern>
+    <exclude-pattern>develop/*</exclude-pattern>
+    <exclude-pattern>build.js</exclude-pattern>
+
     <!-- Use WordPress standard as base -->
     <rule ref="WordPress"/>
 
-    <!-- Disable filename and file header sniffs that conflict with WordPress plugin main file and project layout -->
+    <!-- Allow non-standard filenames: plugin main file + src/ PSR-4 classes -->
     <rule ref="WordPress.Files.FileName">
-        <severity>0</severity>
+        <exclude-pattern>ra-widgets-animate.php</exclude-pattern>
+        <exclude-pattern>uninstall.php</exclude-pattern>
+        <exclude-pattern>src/*</exclude-pattern>
     </rule>
 
-    <!-- Ignore vendor and node_modules directories -->
-    <exclude-pattern>vendor/*</exclude-pattern>
-    <exclude-pattern>node_modules/*</exclude-pattern>
 </ruleset>

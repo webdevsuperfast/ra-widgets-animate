@@ -2,7 +2,7 @@ const { addFilter } = wp.hooks;
 const { createHigherOrderComponent } = wp.compose;
 const { InspectorControls } = wp.blockEditor;
 const { PanelBody, SelectControl, TextControl, ToggleControl } = wp.components;
-const { __ } = wp.i18n;
+const __ = wp.i18n.__.bind(null, "ra-widgets-animate");
 const animations = {
   "": __("No Animation"),
   fade: __("Fade"),

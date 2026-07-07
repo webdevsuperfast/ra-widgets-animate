@@ -1,22 +1,23 @@
 # Copyright (C) 2026 Rotsen Mark Acob
-# This file is distributed under the GPL2.
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Widgets Animate 1.1.9.1\n"
+"Project-Id-Version: RA Widgets Animate 2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ra-widgets-animate\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-23T04:55:03+08:00\n"
+"POT-Creation-Date: 2026-07-08T05:13:48+08:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: ra-widgets-animate\n"
 
 #. Plugin Name of the plugin
 #: ra-widgets-animate.php
-msgid "Widgets Animate"
+#: src/Plugin.php:89
+#: src/Plugin.php:90
+msgid "RA Widgets Animate"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -39,400 +40,514 @@ msgstr ""
 msgid "https://www.rotsenacob.com"
 msgstr ""
 
-#: ra-widgets-animate.php:145
-msgid "Settings"
-msgstr ""
-
-#: ra-widgets-animate.php:157
-#: ra-widgets-animate.php:158
-msgid "RA Widgets Animate"
-msgstr ""
-
-#: ra-widgets-animate.php:178
-msgid "Global Settings"
-msgstr ""
-
-#: ra-widgets-animate.php:186
-msgid "Script Settings"
-msgstr ""
-
-#: ra-widgets-animate.php:215
-#: ra-widgets-animate.php:643
-msgid "Threshold"
-msgstr ""
-
-#: ra-widgets-animate.php:217
-msgid "Percentage of element visible to trigger animation (0-100)"
-msgstr ""
-
-#: ra-widgets-animate.php:223
-#: ra-widgets-animate.php:651
-msgid "Duration"
-msgstr ""
-
-#: ra-widgets-animate.php:225
-msgid "Duration of animation (ms)"
-msgstr ""
-
-#: ra-widgets-animate.php:231
-#: ra-widgets-animate.php:634
-msgid "Easing"
-msgstr ""
-
-#: ra-widgets-animate.php:233
-msgid "Choose timing function to ease elements in different ways"
-msgstr ""
-
-#: ra-widgets-animate.php:250
-#: ra-widgets-animate.php:659
-msgid "Delay"
-msgstr ""
-
-#: ra-widgets-animate.php:252
-msgid "Delay animation (ms)"
-msgstr ""
-
-#: ra-widgets-animate.php:258
-msgid "Disable"
-msgstr ""
-
-#: ra-widgets-animate.php:260
-msgid "Disable USAL on certain devices."
-msgstr ""
-
-#: ra-widgets-animate.php:262
-msgid "None"
-msgstr ""
-
-#: ra-widgets-animate.php:263
-msgid "Mobile(Phones/Tablets)"
-msgstr ""
-
-#: ra-widgets-animate.php:264
-msgid "Phone"
-msgstr ""
-
-#: ra-widgets-animate.php:265
-msgid "Tablet"
-msgstr ""
-
-#: ra-widgets-animate.php:266
-msgid "Custom"
-msgstr ""
-
-#: ra-widgets-animate.php:273
-msgid "Custom Width"
-msgstr ""
-
-#: ra-widgets-animate.php:275
-msgid "Enter the viewport width to which USAL will be disabled"
-msgstr ""
-
-#: ra-widgets-animate.php:281
-#: ra-widgets-animate.php:667
-msgid "Once"
-msgstr ""
-
-#: ra-widgets-animate.php:283
-msgid "Choose whether animation should fire once, or every time you scroll up/down to element"
-msgstr ""
-
-#: ra-widgets-animate.php:286
-#: ra-widgets-animate.php:298
-msgid "Yes"
-msgstr ""
-
-#: ra-widgets-animate.php:293
-msgid "Disable script"
-msgstr ""
-
-#: ra-widgets-animate.php:296
-msgid "Disable USAL script, e.g. already present on your theme or plugin"
-msgstr ""
-
-#: ra-widgets-animate.php:403
-msgid "RA Widgets Animate Settings"
-msgstr ""
-
-#: ra-widgets-animate.php:469
-msgid "Animation Settings"
-msgstr ""
-
-#: ra-widgets-animate.php:472
-msgid "Animation:"
-msgstr ""
-
-#: ra-widgets-animate.php:478
-#: ra-widgets-animate.php:629
-msgid "Choose from several predefined animations."
-msgstr ""
-
-#: ra-widgets-animate.php:481
-msgid "Easing:"
-msgstr ""
-
-#: ra-widgets-animate.php:487
-#: ra-widgets-animate.php:638
-msgid "Choose timing function to ease elements in different ways."
-msgstr ""
-
-#: ra-widgets-animate.php:490
-msgid "Offset:"
-msgstr ""
-
-#: ra-widgets-animate.php:492
-msgid "Change offset to trigger animations sooner or later (px)."
-msgstr ""
-
-#: ra-widgets-animate.php:495
-msgid "Duration:"
-msgstr ""
-
-#: ra-widgets-animate.php:497
-#: ra-widgets-animate.php:654
-msgid "Duration of animation (ms)."
-msgstr ""
-
-#: ra-widgets-animate.php:500
-msgid "Delay:"
-msgstr ""
-
-#: ra-widgets-animate.php:502
-#: ra-widgets-animate.php:662
-msgid "Delay animation (ms)."
-msgstr ""
-
-#: ra-widgets-animate.php:505
-msgid "Once:"
-msgstr ""
-
-#: ra-widgets-animate.php:507
-#: ra-widgets-animate.php:670
-msgid "Choose whether animation should fire once, or every time you scroll up/down to element."
-msgstr ""
-
-#: ra-widgets-animate.php:595
-msgid "Animation"
-msgstr ""
-
-#: ra-widgets-animate.php:625
-msgid "Type"
-msgstr ""
-
-#: ra-widgets-animate.php:646
-msgid "Percentage of element visible to trigger animation (0-100)."
-msgstr ""
-
-#: ra-widgets-animate.php:823
+#: src/Animations.php:7
+#: admin/js/gutenberg-admin.js:7
+#: develop/admin/js/gutenberg-admin.js:13
 msgid "No Animation"
 msgstr ""
 
-#: ra-widgets-animate.php:825
+#: src/Animations.php:8
+#: admin/js/gutenberg-admin.js:8
+#: develop/admin/js/gutenberg-admin.js:14
 msgid "Fade"
 msgstr ""
 
-#: ra-widgets-animate.php:826
+#: src/Animations.php:9
+#: admin/js/gutenberg-admin.js:9
+#: develop/admin/js/gutenberg-admin.js:15
 msgid "Fade Up"
 msgstr ""
 
-#: ra-widgets-animate.php:827
+#: src/Animations.php:10
+#: admin/js/gutenberg-admin.js:10
+#: develop/admin/js/gutenberg-admin.js:16
 msgid "Fade Down"
 msgstr ""
 
-#: ra-widgets-animate.php:828
+#: src/Animations.php:11
+#: admin/js/gutenberg-admin.js:11
+#: develop/admin/js/gutenberg-admin.js:17
 msgid "Fade Left"
 msgstr ""
 
-#: ra-widgets-animate.php:829
+#: src/Animations.php:12
+#: admin/js/gutenberg-admin.js:12
+#: develop/admin/js/gutenberg-admin.js:18
 msgid "Fade Right"
 msgstr ""
 
-#: ra-widgets-animate.php:830
+#: src/Animations.php:13
+#: admin/js/gutenberg-admin.js:13
+#: develop/admin/js/gutenberg-admin.js:19
 msgid "Fade Up Right"
 msgstr ""
 
-#: ra-widgets-animate.php:831
+#: src/Animations.php:14
+#: admin/js/gutenberg-admin.js:14
+#: develop/admin/js/gutenberg-admin.js:20
 msgid "Fade Up Left"
 msgstr ""
 
-#: ra-widgets-animate.php:832
+#: src/Animations.php:15
+#: admin/js/gutenberg-admin.js:15
+#: develop/admin/js/gutenberg-admin.js:21
 msgid "Fade Down Right"
 msgstr ""
 
-#: ra-widgets-animate.php:833
+#: src/Animations.php:16
+#: admin/js/gutenberg-admin.js:16
+#: develop/admin/js/gutenberg-admin.js:22
 msgid "Fade Down Left"
 msgstr ""
 
-#: ra-widgets-animate.php:835
+#: src/Animations.php:17
+#: admin/js/gutenberg-admin.js:17
+#: develop/admin/js/gutenberg-admin.js:23
 msgid "Flip Up"
 msgstr ""
 
-#: ra-widgets-animate.php:836
+#: src/Animations.php:18
+#: admin/js/gutenberg-admin.js:18
+#: develop/admin/js/gutenberg-admin.js:24
 msgid "Flip Down"
 msgstr ""
 
-#: ra-widgets-animate.php:837
+#: src/Animations.php:19
+#: admin/js/gutenberg-admin.js:19
+#: develop/admin/js/gutenberg-admin.js:25
 msgid "Flip Left"
 msgstr ""
 
-#: ra-widgets-animate.php:839
+#: src/Animations.php:20
+#: admin/js/gutenberg-admin.js:21
+#: develop/admin/js/gutenberg-admin.js:27
 msgid "Slide Up"
 msgstr ""
 
-#: ra-widgets-animate.php:840
+#: src/Animations.php:21
+#: admin/js/gutenberg-admin.js:22
+#: develop/admin/js/gutenberg-admin.js:28
 msgid "Slide Down"
 msgstr ""
 
-#: ra-widgets-animate.php:841
+#: src/Animations.php:22
+#: admin/js/gutenberg-admin.js:23
+#: develop/admin/js/gutenberg-admin.js:29
 msgid "Slide Left"
 msgstr ""
 
-#: ra-widgets-animate.php:842
+#: src/Animations.php:23
+#: admin/js/gutenberg-admin.js:24
+#: develop/admin/js/gutenberg-admin.js:30
 msgid "Slide Right"
 msgstr ""
 
-#: ra-widgets-animate.php:844
-#: ra-widgets-animate.php:849
+#: src/Animations.php:24
+#: admin/js/gutenberg-admin.js:25
+#: develop/admin/js/gutenberg-admin.js:31
 msgid "Zoom In"
 msgstr ""
 
-#: ra-widgets-animate.php:845
-#: ra-widgets-animate.php:850
+#: src/Animations.php:25
+#: admin/js/gutenberg-admin.js:26
+#: develop/admin/js/gutenberg-admin.js:32
 msgid "Zoom In Up"
 msgstr ""
 
-#: ra-widgets-animate.php:846
-#: ra-widgets-animate.php:851
+#: src/Animations.php:26
+#: admin/js/gutenberg-admin.js:27
+#: develop/admin/js/gutenberg-admin.js:33
 msgid "Zoom In Down"
 msgstr ""
 
-#: ra-widgets-animate.php:847
-#: ra-widgets-animate.php:852
+#: src/Animations.php:27
+#: admin/js/gutenberg-admin.js:28
+#: develop/admin/js/gutenberg-admin.js:34
 msgid "Zoom In Left"
 msgstr ""
 
-#: ra-widgets-animate.php:848
-#: ra-widgets-animate.php:853
+#: src/Animations.php:28
+#: admin/js/gutenberg-admin.js:29
+#: develop/admin/js/gutenberg-admin.js:35
 msgid "Zoom In Right"
 msgstr ""
 
-#: ra-widgets-animate.php:906
-#: ra-widgets-animate.php:929
+#: src/Animations.php:29
+#: admin/js/gutenberg-admin.js:30
+#: develop/admin/js/gutenberg-admin.js:36
+msgid "Zoom Out"
+msgstr ""
+
+#: src/Animations.php:30
+#: admin/js/gutenberg-admin.js:31
+#: develop/admin/js/gutenberg-admin.js:37
+msgid "Zoom Out Up"
+msgstr ""
+
+#: src/Animations.php:31
+#: admin/js/gutenberg-admin.js:32
+#: develop/admin/js/gutenberg-admin.js:38
+msgid "Zoom Out Down"
+msgstr ""
+
+#: src/Animations.php:32
+#: admin/js/gutenberg-admin.js:33
+#: develop/admin/js/gutenberg-admin.js:39
+msgid "Zoom Out Left"
+msgstr ""
+
+#: src/Animations.php:33
+#: admin/js/gutenberg-admin.js:34
+#: develop/admin/js/gutenberg-admin.js:40
+msgid "Zoom Out Right"
+msgstr ""
+
+#: src/Animations.php:71
+#: admin/js/gutenberg-admin.js:37
+#: develop/admin/js/gutenberg-admin.js:45
 msgid "Default"
 msgstr ""
 
-#: ra-widgets-animate.php:907
-msgid "Top Bottom"
-msgstr ""
-
-#: ra-widgets-animate.php:908
-msgid "Top Center"
-msgstr ""
-
-#: ra-widgets-animate.php:909
-msgid "Top Top"
-msgstr ""
-
-#: ra-widgets-animate.php:910
-msgid "Center Bottom"
-msgstr ""
-
-#: ra-widgets-animate.php:911
-msgid "Center Center"
-msgstr ""
-
-#: ra-widgets-animate.php:912
-msgid "Center Top"
-msgstr ""
-
-#: ra-widgets-animate.php:913
-msgid "Bottom Bottom"
-msgstr ""
-
-#: ra-widgets-animate.php:914
-msgid "Bottom Center"
-msgstr ""
-
-#: ra-widgets-animate.php:915
-msgid "Bottom Top"
-msgstr ""
-
-#: ra-widgets-animate.php:930
+#: src/Animations.php:72
+#: admin/js/gutenberg-admin.js:38
+#: develop/admin/js/gutenberg-admin.js:46
 msgid "Linear"
 msgstr ""
 
-#: ra-widgets-animate.php:931
+#: src/Animations.php:73
+#: admin/js/gutenberg-admin.js:39
+#: develop/admin/js/gutenberg-admin.js:47
 msgid "Ease"
 msgstr ""
 
-#: ra-widgets-animate.php:932
+#: src/Animations.php:74
+#: admin/js/gutenberg-admin.js:40
+#: develop/admin/js/gutenberg-admin.js:48
 msgid "Ease In"
 msgstr ""
 
-#: ra-widgets-animate.php:933
+#: src/Animations.php:75
+#: admin/js/gutenberg-admin.js:41
+#: develop/admin/js/gutenberg-admin.js:49
 msgid "Ease Out"
 msgstr ""
 
-#: ra-widgets-animate.php:934
+#: src/Animations.php:76
+#: admin/js/gutenberg-admin.js:42
+#: develop/admin/js/gutenberg-admin.js:50
 msgid "Ease In Out"
 msgstr ""
 
-#: ra-widgets-animate.php:935
+#: src/Animations.php:77
+#: admin/js/gutenberg-admin.js:43
+#: develop/admin/js/gutenberg-admin.js:51
 msgid "Ease In Back"
 msgstr ""
 
-#: ra-widgets-animate.php:936
+#: src/Animations.php:78
+#: admin/js/gutenberg-admin.js:44
+#: develop/admin/js/gutenberg-admin.js:52
 msgid "Ease Out Back"
 msgstr ""
 
-#: ra-widgets-animate.php:937
+#: src/Animations.php:79
+#: admin/js/gutenberg-admin.js:45
+#: develop/admin/js/gutenberg-admin.js:53
 msgid "Ease In Out Back"
 msgstr ""
 
-#: ra-widgets-animate.php:938
+#: src/Animations.php:80
+#: admin/js/gutenberg-admin.js:46
+#: develop/admin/js/gutenberg-admin.js:54
 msgid "Ease In Sine"
 msgstr ""
 
-#: ra-widgets-animate.php:939
+#: src/Animations.php:81
+#: admin/js/gutenberg-admin.js:47
+#: develop/admin/js/gutenberg-admin.js:55
 msgid "Ease Out Sine"
 msgstr ""
 
-#: ra-widgets-animate.php:940
+#: src/Animations.php:82
+#: admin/js/gutenberg-admin.js:48
+#: develop/admin/js/gutenberg-admin.js:56
 msgid "Ease In Out Sine"
 msgstr ""
 
-#: ra-widgets-animate.php:941
+#: src/Animations.php:83
+#: admin/js/gutenberg-admin.js:49
+#: develop/admin/js/gutenberg-admin.js:57
 msgid "Ease In Quad"
 msgstr ""
 
-#: ra-widgets-animate.php:942
+#: src/Animations.php:84
+#: admin/js/gutenberg-admin.js:50
+#: develop/admin/js/gutenberg-admin.js:58
 msgid "Ease Out Quad"
 msgstr ""
 
-#: ra-widgets-animate.php:943
+#: src/Animations.php:85
+#: admin/js/gutenberg-admin.js:51
+#: develop/admin/js/gutenberg-admin.js:59
 msgid "Ease In Out Quad"
 msgstr ""
 
-#: ra-widgets-animate.php:944
+#: src/Animations.php:86
+#: admin/js/gutenberg-admin.js:52
+#: develop/admin/js/gutenberg-admin.js:60
 msgid "Ease In Cubic"
 msgstr ""
 
-#: ra-widgets-animate.php:945
+#: src/Animations.php:87
+#: admin/js/gutenberg-admin.js:53
+#: develop/admin/js/gutenberg-admin.js:61
 msgid "Ease Out Cubic"
 msgstr ""
 
-#: ra-widgets-animate.php:946
+#: src/Animations.php:88
+#: admin/js/gutenberg-admin.js:54
+#: develop/admin/js/gutenberg-admin.js:62
 msgid "Ease In Out Cubic"
 msgstr ""
 
-#: ra-widgets-animate.php:947
+#: src/Animations.php:89
+#: admin/js/gutenberg-admin.js:55
+#: develop/admin/js/gutenberg-admin.js:63
 msgid "Ease In Quart"
 msgstr ""
 
-#: ra-widgets-animate.php:948
+#: src/Animations.php:90
+#: admin/js/gutenberg-admin.js:56
+#: develop/admin/js/gutenberg-admin.js:64
 msgid "Ease Out Quart"
 msgstr ""
 
-#: ra-widgets-animate.php:949
+#: src/Animations.php:91
+#: admin/js/gutenberg-admin.js:57
+#: develop/admin/js/gutenberg-admin.js:65
 msgid "Ease In Out Quart"
+msgstr ""
+
+#: src/Plugin.php:79
+msgid "Settings"
+msgstr ""
+
+#: src/Plugin.php:100
+msgid "Global Settings"
+msgstr ""
+
+#: src/Plugin.php:106
+msgid "Script Settings"
+msgstr ""
+
+#: src/Plugin.php:120
+#: src/Plugin.php:471
+#: admin/js/gutenberg-admin.js:133
+#: develop/admin/js/gutenberg-admin.js:149
+msgid "Threshold"
+msgstr ""
+
+#: src/Plugin.php:122
+msgid "Percentage of element visible to trigger animation (0-100)"
+msgstr ""
+
+#: src/Plugin.php:128
+#: src/Plugin.php:479
+#: admin/js/gutenberg-admin.js:141
+#: develop/admin/js/gutenberg-admin.js:157
+msgid "Duration"
+msgstr ""
+
+#: src/Plugin.php:130
+msgid "Duration of animation (ms)"
+msgstr ""
+
+#: src/Plugin.php:136
+#: src/Plugin.php:462
+#: admin/js/gutenberg-admin.js:120
+#: develop/admin/js/gutenberg-admin.js:136
+msgid "Easing"
+msgstr ""
+
+#: src/Plugin.php:138
+msgid "Choose timing function to ease elements in different ways"
+msgstr ""
+
+#: src/Plugin.php:155
+#: src/Plugin.php:487
+#: admin/js/gutenberg-admin.js:149
+#: develop/admin/js/gutenberg-admin.js:165
+msgid "Delay"
+msgstr ""
+
+#: src/Plugin.php:157
+msgid "Delay animation (ms)"
+msgstr ""
+
+#: src/Plugin.php:163
+msgid "Disable"
+msgstr ""
+
+#: src/Plugin.php:165
+msgid "Disable USAL on certain devices."
+msgstr ""
+
+#: src/Plugin.php:167
+msgid "None"
+msgstr ""
+
+#: src/Plugin.php:168
+msgid "Mobile(Phones/Tablets)"
+msgstr ""
+
+#: src/Plugin.php:169
+msgid "Phone"
+msgstr ""
+
+#: src/Plugin.php:170
+msgid "Tablet"
+msgstr ""
+
+#: src/Plugin.php:171
+msgid "Custom"
+msgstr ""
+
+#: src/Plugin.php:178
+msgid "Custom Width"
+msgstr ""
+
+#: src/Plugin.php:180
+msgid "Enter the viewport width to which USAL will be disabled"
+msgstr ""
+
+#: src/Plugin.php:186
+#: src/Plugin.php:495
+msgid "Once"
+msgstr ""
+
+#: src/Plugin.php:188
+msgid "Choose whether animation should fire once, or every time you scroll up/down to element"
+msgstr ""
+
+#: src/Plugin.php:191
+#: src/Plugin.php:201
+msgid "Yes"
+msgstr ""
+
+#: src/Plugin.php:196
+msgid "Disable script"
+msgstr ""
+
+#: src/Plugin.php:199
+msgid "Disable USAL script, e.g. already present on your theme or plugin"
+msgstr ""
+
+#: src/Plugin.php:299
+msgid "RA Widgets Animate Settings"
+msgstr ""
+
+#: src/Plugin.php:332
+msgid "Animation Settings"
+msgstr ""
+
+#: src/Plugin.php:335
+msgid "Animation:"
+msgstr ""
+
+#: src/Plugin.php:341
+#: src/Plugin.php:457
+msgid "Choose from several predefined animations."
+msgstr ""
+
+#: src/Plugin.php:344
+msgid "Easing:"
+msgstr ""
+
+#: src/Plugin.php:350
+#: src/Plugin.php:466
+msgid "Choose timing function to ease elements in different ways."
+msgstr ""
+
+#: src/Plugin.php:353
+msgid "Offset:"
+msgstr ""
+
+#: src/Plugin.php:355
+msgid "Change offset to trigger animations sooner or later (px)."
+msgstr ""
+
+#: src/Plugin.php:358
+msgid "Duration:"
+msgstr ""
+
+#: src/Plugin.php:360
+#: src/Plugin.php:482
+msgid "Duration of animation (ms)."
+msgstr ""
+
+#: src/Plugin.php:363
+msgid "Delay:"
+msgstr ""
+
+#: src/Plugin.php:365
+#: src/Plugin.php:490
+msgid "Delay animation (ms)."
+msgstr ""
+
+#: src/Plugin.php:368
+msgid "Once:"
+msgstr ""
+
+#: src/Plugin.php:370
+#: src/Plugin.php:498
+msgid "Choose whether animation should fire once, or every time you scroll up/down to element."
+msgstr ""
+
+#: src/Plugin.php:437
+#: admin/js/gutenberg-admin.js:106
+#: develop/admin/js/gutenberg-admin.js:123
+msgid "Animation"
+msgstr ""
+
+#: src/Plugin.php:453
+msgid "Type"
+msgstr ""
+
+#: src/Plugin.php:474
+msgid "Percentage of element visible to trigger animation (0-100)."
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:20
+#: develop/admin/js/gutenberg-admin.js:26
+msgid "Flip Right"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:109
+#: develop/admin/js/gutenberg-admin.js:125
+msgid "Animation Type"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:136
+#: develop/admin/js/gutenberg-admin.js:154
+msgid "Percentage of element visible to trigger (0-100)"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:144
+#: develop/admin/js/gutenberg-admin.js:162
+msgid "Animation duration in ms"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:152
+#: develop/admin/js/gutenberg-admin.js:170
+msgid "Animation delay in ms"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:157
+#: develop/admin/js/gutenberg-admin.js:173
+msgid "Animate Once"
+msgstr ""
+
+#: admin/js/gutenberg-admin.js:160
+#: develop/admin/js/gutenberg-admin.js:178
+msgid "Only animate once per page load"
 msgstr ""
