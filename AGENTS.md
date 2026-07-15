@@ -5,52 +5,72 @@
 ```sh
 npm install
 composer install
-npm run build            # build assets from develop/ → admin/ + public/
-npm run watch            # watch (build.js --watch, but watch() not implemented)
+npm run build            # develop/ → admin/ + public/
+npm run watch            # build.js --watch
 ```
 
-## Build system
+## Build
 
-- Source files in `develop/` (JS, CSS), built outputs in `admin/` and `public/`.
-- Uses **esbuild** via `build.js`. Produces minified + unminified pairs for each entry point.
+- **esbuild** via `build.js`. Produces minified + unminified pairs per entry.
 - Copies `node_modules/usal/usal.min.js` → `public/js/usal.js` / `usal.min.js`.
-- Gutenberg JS requires JSX loader in esbuild config.
+- Only `gutenberg-admin.js` uses JSX loader in esbuild config.
 
-## Code structure
+## PHP structure
 
 | Path | Role |
 |------|------|
-| `ra-widgets-animate.php` | **Single-file plugin** — all PHP logic in one class `RA_Widgets_Animate`. No PSR-4 autoload despite `composer.json` declaring `src/` (it doesn't exist). |
-| `develop/admin/js/` | Source JS: `rawa-admin.js` (widgets), `siteorigin-admin.js`, `gutenberg-admin.js`, `rawa-settings.js` |
-| `develop/public/js/` | Source JS: `rawa.js` (frontend USAL initialization) |
-| `develop/admin/css/` | Source CSS: `rawa-admin.css` |
+| `ra-widgets-animate.php` | **Plugin entrypoint** — constants, fallback autoloader, class alias, instantiation |
+| `src/Plugin.php` | Main plugin class (`Webdevsuperfast\RaWidgetsAnimate\Plugin`) — hooks, settings, enqueueing |
+| `src/Animations.php` | Animation list, USAL short code map, easing options |
+| `uninstall.php` | Deletes all `rawa_usal_*` and legacy `rawa_aos_*` options |
 
-## Testing & linting
+Main file creates `class_alias` for old `RA_Widgets_Animate` name → `Plugin`. Composer PSR-4 autoload declared (`src/`) but fallback autoloader in plugin file handles missing vendor dir.
 
-- `npm test` is placeholder (exits 1). No test suite.
-- PHPCS with WordPress Coding Standards:
-  ```sh
-  vendor/bin/phpcs
-  ```
-- `phpcs.xml` disables `WordPress.Files.FileName` sniff (main plugin file needs non-standard naming).
-- `.phpactor.json` enables phpcs integration.
+AOS→USAL settings migration runs in `Plugin` constructor on every admin page load.
+
+## JS source files (`develop/`)
+
+| File | Output | Role |
+|------|--------|------|
+| `develop/public/js/rawa.js` | `public/js/rawa.js` | Frontend — reads `rawa_usal` localized data, calls `USAL.config()` |
+| `develop/admin/js/rawa-admin.js` | `admin/js/rawa-admin.js` | Classic widgets form toggle |
+| `develop/admin/js/rawa-settings.js` | `admin/js/rawa-settings.js` | Settings page behavior |
+| `develop/admin/js/siteorigin-admin.js` | `admin/js/siteorigin-admin.js` | SiteOrigin Panels animation tab |
+| `develop/admin/js/gutenberg-admin.js` | `admin/js/gutenberg-admin.js` | Block editor — adds animation InspectorControls and `data-usal` attribute via `wp.hooks` filters |
+
+Gutenberg JS uses JSX and loads via `wp.hooks`, `wp.compose`, `wp.blockEditor`, `wp.components`, `wp.i18n`. Inline script data from `wp_add_inline_script`.
+
+## Version sync
+
+Three places must match:
+- Plugin header (`Version:` in `ra-widgets-animate.php`)
+- `readme.txt` `Stable tag:`
+- Git tag (for deploy, prefix `v` optional)
+
+CI enforces header ↔ readme sync on master pushes. Deploy action also validates tag matches both.
 
 ## CI / deploy
 
-- GitHub Actions `deploy.yml` pushes tagged `master` commits to WordPress.org SVN via `10up/action-wordpress-plugin-deploy`.
-- `.distignore` lists files excluded from SVN deploy (build config, dev deps, `develop/`, etc.).
+`.github/workflows/`:
+- **`ci.yml`** — runs on non-master pushes and PRs to master. Three jobs:
+  1. `php-lint`: PHP 8.0 + `composer install` + `vendor/bin/phpcs`
+  2. `build-verify`: Node 20 + `npm ci` + `npm run build` + `git diff --exit-code` (built assets must be committed)
+  3. `version-check`: validates plugin header matches readme.txt stable tag (master only)
+- **`deploy.yml`** — on tag push, builds, validates version, deploys to WordPress.org SVN via `10up/action-wordpress-plugin-deploy`.
 
-## Animations
+`phpcs.xml` excludes `admin/`, `public/`, `develop/`, `languages/`, `build.js`, `vendor/`, `node_modules/`. Disables `WordPress.Files.FileName` for plugin file, uninstall.php, and `src/`.
 
-- Three integration points: classic widget form, SiteOrigin Panels widget styles, Gutenberg block editor.
-- Animation names mapped from user-facing (e.g. `fade-up`) to USAL short codes (e.g. `fade-u`) in `rawa_map_animation()`.
-- Data appended as `data-usal` attribute on widget/block wrappers.
-- Frontend JS (`develop/public/js/rawa.js`) reads `rawa_usal` localized script data and calls `USAL.config()`.
+`npm test` is a placeholder (exits 1). No test suite.
 
-## Available agent skills
+## Conventions
 
-This repo ships skills in `.agents/skills/` for WordPress plugin workflows:
-- `wp-plugin-development` — plugin architecture, hooks, security, settings API
-- `wp-plugin-directory-guidelines` — WordPress.org plugin directory compliance
-- `wp-phpstan` — PHPStan static analysis for WordPress
-- `git-workflow` — branching, commits, PRs, hooks
+- **Always commit built assets.** CI fails if `git diff --exit-code` after `npm run build` shows changes.
+- **Animation names** mapped in `Animations::get_map()` (user-facing → USAL short code, e.g. `fade-up` → `fade-u`).
+- **Plugin options** use `rawa_usal_*` prefix. Legacy `rawa_aos_*` options cleaned on uninstall.
+- **Settings page** at Settings → RA Widgets Animate (page slug: `rawa_settings`).
+- **Filter hook** `rawa_animations` allows adding custom animation types.
+
+## Skills in `.agents/skills/`
+
+11 skills available for WordPress and workflow tasks (see `skills-lock.json`):
+`caveman`, `fuck-slop`, `git-workflow`, `interface-kit`, `junior-to-senior`, `wp-block-development`, `wp-performance`, `wp-phpstan`, `wp-plugin-development`, `wp-plugin-directory-guidelines`, `wpds`.
