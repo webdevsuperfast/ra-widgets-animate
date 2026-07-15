@@ -36,6 +36,17 @@ const builds = [
 		outfile: "public/js/rawa.min.js",
 		minify: true,
 	},
+	// RAWA Settings CSS
+	{
+		entryPoints: ["develop/admin/css/rawa-settings.css"],
+		outfile: "admin/css/rawa-settings.css",
+		minify: false,
+	},
+	{
+		entryPoints: ["develop/admin/css/rawa-settings.css"],
+		outfile: "admin/css/rawa-settings.min.css",
+		minify: true,
+	},
 	// RAWA Admin JS
 	{
 		entryPoints: ["develop/admin/js/rawa-admin.js"],
