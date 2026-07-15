@@ -143,6 +143,14 @@ class Plugin {
 	 * @param array $arguments Section arguments.
 	 */
 	public function rawa_section_callback( $arguments ) {
+		$descriptions = array(
+			'usal_settings' => __( 'Default values for widget and block animation settings. Each setting can be overridden per widget or block.', 'ra-widgets-animate' ),
+			'usal_scripts'  => __( 'Control script loading behavior. Disable USAL if your theme or another plugin already includes it.', 'ra-widgets-animate' ),
+		);
+		$desc         = $descriptions[ $arguments['id'] ] ?? '';
+		if ( $desc ) {
+			echo '<p class="section-description">' . esc_html( $desc ) . '</p>';
+		}
 	}
 
 	/**
@@ -155,6 +163,9 @@ class Plugin {
 				'section'      => 'usal_settings',
 				'label'        => __( 'Threshold', 'ra-widgets-animate' ),
 				'type'         => 'number',
+				'min'          => 0,
+				'max'          => 100,
+				'step'         => 1,
 				'supplimental' => __( 'Percentage of element visible to trigger animation (0-100)', 'ra-widgets-animate' ),
 				'default'      => 10,
 			),
@@ -163,6 +174,8 @@ class Plugin {
 				'section'      => 'usal_settings',
 				'label'        => __( 'Duration', 'ra-widgets-animate' ),
 				'type'         => 'number',
+				'min'          => 0,
+				'step'         => 100,
 				'supplimental' => __( 'Duration of animation (ms)', 'ra-widgets-animate' ),
 				'default'      => 1000,
 			),
@@ -172,24 +185,16 @@ class Plugin {
 				'label'        => __( 'Easing', 'ra-widgets-animate' ),
 				'type'         => 'select',
 				'supplimental' => __( 'Choose timing function to ease elements in different ways', 'ra-widgets-animate' ),
-				'default'      => array( 'ease-out' ),
-				'options'      => array(
-					'ease'                                 => 'ease',
-					'ease-in'                              => 'ease-in',
-					'ease-out'                             => 'ease-out',
-					'ease-in-out'                          => 'ease-in-out',
-					'linear'                               => 'linear',
-					'cubic-bezier(0.4, 0, 0.2, 1)'         => 'ease-in-out-sine',
-					'cubic-bezier(0.25, 0.46, 0.45, 0.94)' => 'ease-out-back',
-					'cubic-bezier(0.55, 0.055, 0.675, 0.19)' => 'ease-in-cubic',
-					'cubic-bezier(0.895, 0.03, 0.685, 0.22)' => 'ease-out-circ',
-				),
+				'default'      => 'ease-out',
+				'options'      => Animations::get_easing(),
 			),
 			array(
 				'uid'          => 'rawa_usal_delay',
 				'section'      => 'usal_settings',
 				'label'        => __( 'Delay', 'ra-widgets-animate' ),
 				'type'         => 'number',
+				'min'          => 0,
+				'step'         => 100,
 				'supplimental' => __( 'Delay animation (ms)', 'ra-widgets-animate' ),
 				'default'      => 0,
 			),
@@ -213,6 +218,8 @@ class Plugin {
 				'section'      => 'usal_settings',
 				'label'        => __( 'Custom Width', 'ra-widgets-animate' ),
 				'type'         => 'number',
+				'min'          => 0,
+				'step'         => 1,
 				'supplimental' => __( 'Enter the viewport width to which USAL will be disabled', 'ra-widgets-animate' ),
 				'default'      => 768,
 			),
@@ -293,10 +300,20 @@ class Plugin {
 			case 'text':
 			case 'password':
 			case 'number':
-				printf( '<input name="%1$s" id="%1$s" type="%2$s" placeholder="%3$s" value="%4$s" />', esc_attr( $arguments['uid'] ), esc_attr( $arguments['type'] ), esc_attr( isset( $arguments['placeholder'] ) ? $arguments['placeholder'] : '' ), esc_attr( $value ) );
+				$extra = '';
+				if ( isset( $arguments['min'] ) ) {
+					$extra .= ' min="' . esc_attr( $arguments['min'] ) . '"';
+				}
+				if ( isset( $arguments['max'] ) ) {
+					$extra .= ' max="' . esc_attr( $arguments['max'] ) . '"';
+				}
+				if ( isset( $arguments['step'] ) ) {
+					$extra .= ' step="' . esc_attr( $arguments['step'] ) . '"';
+				}
+				printf( '<input class="rawa-settings-input" name="%1$s" id="%1$s" type="%2$s" placeholder="%3$s" value="%4$s"%5$s />', esc_attr( $arguments['uid'] ), esc_attr( $arguments['type'] ), esc_attr( isset( $arguments['placeholder'] ) ? $arguments['placeholder'] : '' ), esc_attr( $value ), $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 			case 'textarea':
-				printf( '<textarea name="%1$s" id="%1$s" placeholder="%2$s" rows="5" cols="50">%3$s</textarea>', esc_attr( $arguments['uid'] ), esc_attr( isset( $arguments['placeholder'] ) ? $arguments['placeholder'] : '' ), esc_textarea( $value ) );
+				printf( '<textarea class="rawa-settings-input" name="%1$s" id="%1$s" placeholder="%2$s" rows="5" cols="50">%3$s</textarea>', esc_attr( $arguments['uid'] ), esc_attr( isset( $arguments['placeholder'] ) ? $arguments['placeholder'] : '' ), esc_textarea( $value ) );
 				break;
 			case 'select':
 			case 'multiselect':
@@ -310,7 +327,7 @@ class Plugin {
 					if ( 'multiselect' === $arguments['type'] ) {
 						$attributes = ' multiple="multiple" ';
 					}
-					printf( '<select name="%1$s[]" id="%1$s" %2$s>%3$s</select>', esc_attr( $arguments['uid'] ), $attributes, $options_markup ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					printf( '<select class="rawa-settings-input" name="%1$s[]" id="%1$s" %2$s>%3$s</select>', esc_attr( $arguments['uid'] ), $attributes, $options_markup ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 				break;
 			case 'radio':
@@ -344,14 +361,33 @@ class Plugin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+
+		global $wp_settings_sections, $wp_settings_fields;
+
+		$page = 'rawa_settings';
 		?>
-		<div class="wrap">
-			<h2><?php esc_html_e( 'RA Widgets Animate Settings', 'ra-widgets-animate' ); ?></h2>
-			<hr>
+		<div class="wrap rawa-settings-wrap">
+			<h1><?php esc_html_e( 'RA Widgets Animate Settings', 'ra-widgets-animate' ); ?></h1>
 			<form action="options.php" method="post">
 				<?php
-				settings_fields( 'rawa_settings' );
-				do_settings_sections( 'rawa_settings' );
+				settings_fields( $page );
+				if ( isset( $wp_settings_sections[ $page ] ) ) {
+					foreach ( (array) $wp_settings_sections[ $page ] as $section ) {
+						echo '<div class="rawa-settings-card">';
+						if ( $section['title'] ) {
+							echo '<h2>' . esc_html( $section['title'] ) . '</h2>';
+						}
+						if ( $section['callback'] ) {
+							call_user_func( $section['callback'], $section );
+						}
+						if ( isset( $wp_settings_fields[ $page ][ $section['id'] ] ) ) {
+							echo '<table class="form-table" role="presentation">';
+							do_settings_fields( $page, $section['id'] );
+							echo '</table>';
+						}
+						echo '</div>';
+					}
+				}
 				submit_button();
 				?>
 			</form>
@@ -700,6 +736,7 @@ class Plugin {
 		}
 
 		if ( 'settings_page_rawa_settings' === $current_page->id ) {
+			wp_enqueue_style( 'rawa-settings-css', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/css/rawa-settings.min.css', array(), RA_WIDGETS_ANIMATE_VERSION );
 			wp_register_script( 'rawa-settings-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/js/rawa-settings.min.js', array( 'jquery' ), RA_WIDGETS_ANIMATE_VERSION, true );
 			wp_enqueue_script( 'rawa-settings-js' );
 		}

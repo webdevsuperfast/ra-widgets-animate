@@ -1,0 +1,70 @@
+.rawa-settings-wrap {
+  max-width: 720px;
+  margin-block: 16px;
+}
+.rawa-settings-card {
+  background: var( --wpds-color-background-surface-neutral, #fff );
+  border: 1px solid var( --wpds-color-stroke-surface-neutral, #e5e7eb );
+  border-radius: var( --wpds-border-radius-lg, 8px );
+  box-shadow: var( --wpds-elevation-xs, 0 1px 3px rgba( 0, 0, 0, 0.08 ) );
+  padding: var( --wpds-dimension-padding-lg, 24px );
+  margin-block-end: 20px;
+  font-family: var( --wpds-typography-font-family-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif );
+  color: var( --wpds-color-foreground-content-neutral, #1e1e1e );
+}
+.rawa-settings-card h2 {
+  margin-block: 0 12px;
+  font-size: var( --wpds-typography-font-size-lg, 16px );
+  font-weight: var( --wpds-typography-font-weight-medium, 500 );
+  color: var( --wpds-color-foreground-content-neutral, #1e1e1e );
+}
+.rawa-settings-card .section-description {
+  margin-block: -8px 16px;
+  font-size: var( --wpds-typography-font-size-sm, 13px );
+  color: var( --wpds-color-foreground-content-neutral-weak, #757575 );
+}
+.rawa-settings-card .form-table {
+  margin: 0;
+}
+.rawa-settings-card .form-table th {
+  font-weight: var( --wpds-typography-font-weight-medium, 500 );
+  padding: 12px 10px 12px 0;
+  vertical-align: top;
+}
+.rawa-settings-card .form-table td {
+  padding: 12px 0;
+}
+.rawa-settings-card input[type=number],
+.rawa-settings-card select {
+  border: 1px solid var( --wpds-color-stroke-interactive-neutral, #c3c4c7 );
+  border-radius: var( --wpds-border-radius-sm, 4px );
+  padding: 8px;
+  font-size: var( --wpds-typography-font-size-md, 14px );
+  transition: border-color 0.15s ease;
+}
+.rawa-settings-card input[type=number] {
+  width: 120px;
+}
+.rawa-settings-card select {
+  width: 100%;
+  max-width: 300px;
+}
+.rawa-settings-card input[type=number]:focus,
+.rawa-settings-card select:focus {
+  border-color: var( --wpds-color-stroke-focus, #2271b1 );
+  box-shadow: 0 0 0 1px var( --wpds-color-stroke-focus, #2271b1 );
+  outline: none;
+}
+.rawa-settings-card .description {
+  font-size: var( --wpds-typography-font-size-sm, 13px );
+  color: var( --wpds-color-foreground-content-neutral-weak, #757575 );
+  margin-block: 4px 0;
+}
+.rawa-settings-card .form-table td fieldset {
+  margin: 0;
+}
+.rawa-settings-card .form-table td label {
+  display: inline-flex;
+  align-items: center;
+  gap: var( --wpds-dimension-gap-xs, 4px );
+}
