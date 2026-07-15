@@ -52,3 +52,4 @@ wp-content/upgrade/
 .tmp/
 .agents/
 .phpactor.json
+.claude/
