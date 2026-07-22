@@ -2,7 +2,7 @@ const { addFilter } = wp.hooks;
 const { createHigherOrderComponent } = wp.compose;
 const { InspectorControls } = wp.blockEditor;
 const { PanelBody, SelectControl, TextControl, ToggleControl } = wp.components;
-const __ = wp.i18n.__.bind(null, "ra-widgets-animate");
+const __ = (str) => wp.i18n.__(str, "ra-widgets-animate");
 const blockData = window.rawaBlockData || {
   animations: {},
   easing: {},
@@ -22,6 +22,9 @@ function buildUsalAttributes(attrs) {
   }
   if (attrs.rawaAnimationEasing) {
     parts.push("easing-" + attrs.rawaAnimationEasing);
+  }
+  if (attrs.rawaAnimationOffset) {
+    parts.push("threshold-" + parseInt(attrs.rawaAnimationOffset));
   }
   if (attrs.rawaAnimationOnce) {
     parts.push("once");

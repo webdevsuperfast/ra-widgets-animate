@@ -14,18 +14,9 @@ $options = array(
 	'rawa_usal_duration',
 	'rawa_usal_easing',
 	'rawa_usal_delay',
-	'rawa_usal_disable',
-	'rawa_usal_custom',
 	'rawa_usal_once',
 	'rawa_usal_js',
-	'rawa_aos_offset',
-	'rawa_aos_duration',
-	'rawa_aos_easing',
-	'rawa_aos_delay',
-	'rawa_aos_disable',
-	'rawa_aos_custom',
-	'rawa_aos_once',
-	'rawa_aos_js',
+	'rawa_v3_cleanup_done',
 );
 
 foreach ( $options as $option ) {

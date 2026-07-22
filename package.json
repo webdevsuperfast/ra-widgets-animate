@@ -1,6 +1,6 @@
 {
   "name": "ra-widgets-animate",
-  "version": "2.0",
+  "version": "3.0",
   "description": "Animate widgets and Gutenberg blocks using USAL.js library.",
   "keywords": [
     "animation",
@@ -12,7 +12,7 @@
   "author": "Rotsen Mark Acob",
   "license": "GPL-2.0",
   "dependencies": {
-    "usal": "^1.3.1"
+    "usal": "^2.0.0"
   },
   "devDependencies": {
     "esbuild": "^0.27.3",

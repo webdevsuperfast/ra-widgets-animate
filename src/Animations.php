@@ -93,27 +93,14 @@ class Animations {
 	 */
 	public static function get_easing(): array {
 		return array(
-			''                  => __( 'Default', 'ra-widgets-animate' ),
-			'linear'            => __( 'Linear', 'ra-widgets-animate' ),
-			'ease'              => __( 'Ease', 'ra-widgets-animate' ),
-			'ease-in'           => __( 'Ease In', 'ra-widgets-animate' ),
-			'ease-out'          => __( 'Ease Out', 'ra-widgets-animate' ),
-			'ease-in-out'       => __( 'Ease In Out', 'ra-widgets-animate' ),
-			'ease-in-back'      => __( 'Ease In Back', 'ra-widgets-animate' ),
-			'ease-out-back'     => __( 'Ease Out Back', 'ra-widgets-animate' ),
-			'ease-in-out-back'  => __( 'Ease In Out Back', 'ra-widgets-animate' ),
-			'ease-in-sine'      => __( 'Ease In Sine', 'ra-widgets-animate' ),
-			'ease-out-sine'     => __( 'Ease Out Sine', 'ra-widgets-animate' ),
-			'ease-in-out-sine'  => __( 'Ease In Out Sine', 'ra-widgets-animate' ),
-			'ease-in-quad'      => __( 'Ease In Quad', 'ra-widgets-animate' ),
-			'ease-out-quad'     => __( 'Ease Out Quad', 'ra-widgets-animate' ),
-			'ease-in-out-quad'  => __( 'Ease In Out Quad', 'ra-widgets-animate' ),
-			'ease-in-cubic'     => __( 'Ease In Cubic', 'ra-widgets-animate' ),
-			'ease-out-cubic'    => __( 'Ease Out Cubic', 'ra-widgets-animate' ),
-			'ease-in-out-cubic' => __( 'Ease In Out Cubic', 'ra-widgets-animate' ),
-			'ease-in-quart'     => __( 'Ease In Quart', 'ra-widgets-animate' ),
-			'ease-out-quart'    => __( 'Ease Out Quart', 'ra-widgets-animate' ),
-			'ease-in-out-quart' => __( 'Ease In Out Quart', 'ra-widgets-animate' ),
+			''            => __( 'Default', 'ra-widgets-animate' ),
+			'linear'      => __( 'Linear', 'ra-widgets-animate' ),
+			'ease'        => __( 'Ease', 'ra-widgets-animate' ),
+			'ease-in'     => __( 'Ease In', 'ra-widgets-animate' ),
+			'ease-out'    => __( 'Ease Out', 'ra-widgets-animate' ),
+			'ease-in-out' => __( 'Ease In Out', 'ra-widgets-animate' ),
+			'step-start'  => __( 'Step Start', 'ra-widgets-animate' ),
+			'step-end'    => __( 'Step End', 'ra-widgets-animate' ),
 		);
 	}
 }

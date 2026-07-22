@@ -30,63 +30,35 @@ class Plugin {
 		add_action( 'siteorigin_panel_enqueue_admin_scripts', array( $this, 'rawa_siteorigin_panels_admin_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'rawa_gutenberg_enqueue_scripts' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( RA_WIDGETS_ANIMATE_FILE ), array( $this, 'rawa_plugin_action_links' ) );
-		$this->rawa_migrate_settings();
+		$this->rawa_cleanup_legacy();
 	}
 
 	/**
-	 * Migrate settings from old AOS-based options to USAL.
+	 * One-time cleanup of legacy AOS options removed in v3.0.
 	 */
-	public function rawa_migrate_settings() {
-		$old_options = array(
-			'rawa_aos_offset'   => 'rawa_usal_threshold',
-			'rawa_aos_duration' => 'rawa_usal_duration',
-			'rawa_aos_easing'   => 'rawa_usal_easing',
-			'rawa_aos_delay'    => 'rawa_usal_delay',
-			'rawa_aos_disable'  => 'rawa_usal_disable',
-			'rawa_aos_custom'   => 'rawa_usal_custom',
-			'rawa_aos_once'     => 'rawa_usal_once',
-			'rawa_aos_js'       => 'rawa_usal_js',
+	public function rawa_cleanup_legacy() {
+		if ( get_option( 'rawa_v3_cleanup_done' ) ) {
+			return;
+		}
+
+		$legacy_options = array(
+			'rawa_aos_offset',
+			'rawa_aos_duration',
+			'rawa_aos_easing',
+			'rawa_aos_delay',
+			'rawa_aos_disable',
+			'rawa_aos_custom',
+			'rawa_aos_once',
+			'rawa_aos_js',
+			'rawa_usal_disable',
+			'rawa_usal_custom',
 		);
 
-		foreach ( $old_options as $old => $new ) {
-			$old_value = get_option( $old );
-			if ( false !== $old_value && false === get_option( $new ) ) {
-				if ( is_array( $old_value ) ) {
-					$old_value = $old_value[0] ?? '';
-				}
-				if ( 'rawa_aos_offset' === $old ) {
-					$threshold = min( 100, max( 0, (int) $old_value / 10 ) );
-					update_option( $new, $threshold );
-				} elseif ( 'rawa_aos_easing' === $old ) {
-					$easing_map = array(
-						'linear'            => 'linear',
-						'ease'              => 'ease',
-						'ease-in'           => 'ease-in',
-						'ease-out'          => 'ease-out',
-						'ease-in-out'       => 'ease-in-out',
-						'ease-in-back'      => 'cubic-bezier(0.6, -0.28, 0.735, 0.045)',
-						'ease-out-back'     => 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-						'ease-in-out-back'  => 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-						'ease-in-sine'      => 'cubic-bezier(0.47, 0, 0.745, 0.715)',
-						'ease-out-sine'     => 'cubic-bezier(0.39, 0.575, 0.565, 1)',
-						'ease-in-out-sine'  => 'cubic-bezier(0.445, 0.05, 0.55, 0.95)',
-						'ease-in-quad'      => 'cubic-bezier(0.55, 0.085, 0.68, 0.53)',
-						'ease-out-quad'     => 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-						'ease-in-out-quad'  => 'cubic-bezier(0.455, 0.03, 0.515, 0.955)',
-						'ease-in-cubic'     => 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
-						'ease-out-cubic'    => 'cubic-bezier(0.215, 0.61, 0.355, 1)',
-						'ease-in-out-cubic' => 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-						'ease-in-quart'     => 'cubic-bezier(0.895, 0.03, 0.685, 0.22)',
-						'ease-out-quart'    => 'cubic-bezier(0.165, 0.84, 0.44, 1)',
-						'ease-in-out-quart' => 'cubic-bezier(0.77, 0, 0.175, 1)',
-					);
-					$new_value  = isset( $easing_map[ $old_value ] ) ? $easing_map[ $old_value ] : 'ease-out';
-					update_option( $new, $new_value );
-				} else {
-					update_option( $new, $old_value );
-				}
-			}
+		foreach ( $legacy_options as $option ) {
+			delete_option( $option );
 		}
+
+		update_option( 'rawa_v3_cleanup_done', true );
 	}
 
 	/**
@@ -197,31 +169,6 @@ class Plugin {
 				'step'         => 100,
 				'supplimental' => __( 'Delay animation (ms)', 'ra-widgets-animate' ),
 				'default'      => 0,
-			),
-			array(
-				'uid'          => 'rawa_usal_disable',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Disable', 'ra-widgets-animate' ),
-				'type'         => 'select',
-				'supplimental' => __( 'Disable USAL on certain devices.', 'ra-widgets-animate' ),
-				'options'      => array(
-					''       => __( 'None', 'ra-widgets-animate' ),
-					'mobile' => __( 'Mobile(Phones/Tablets)', 'ra-widgets-animate' ),
-					'phone'  => __( 'Phone', 'ra-widgets-animate' ),
-					'tablet' => __( 'Tablet', 'ra-widgets-animate' ),
-					'custom' => __( 'Custom', 'ra-widgets-animate' ),
-				),
-				'default'      => array(),
-			),
-			array(
-				'uid'          => 'rawa_usal_custom',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Custom Width', 'ra-widgets-animate' ),
-				'type'         => 'number',
-				'min'          => 0,
-				'step'         => 1,
-				'supplimental' => __( 'Enter the viewport width to which USAL will be disabled', 'ra-widgets-animate' ),
-				'default'      => 768,
 			),
 			array(
 				'uid'          => 'rawa_usal_once',
@@ -680,25 +627,20 @@ class Plugin {
 		}
 
 		if ( ! is_admin() ) {
-			wp_register_script( 'rawa-usal-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/usal.min.js', array(), RA_WIDGETS_ANIMATE_VERSION, true );
+			wp_register_script_module( '@ra-widgets-animate/rawa-usal-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/usal.min.js' );
+
 			if ( ! isset( $scripts[0] ) || 'enabled' !== $scripts[0] ) {
-				wp_enqueue_script( 'rawa-usal-js' );
+				wp_enqueue_script_module( '@ra-widgets-animate/rawa-usal-js' );
 			}
 
-			wp_register_script( 'rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', array(), RA_WIDGETS_ANIMATE_VERSION, true );
-			wp_enqueue_script( 'rawa-app-js' );
+			wp_enqueue_script_module( '@ra-widgets-animate/rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', array( '@ra-widgets-animate/rawa-usal-js' ) );
 
 			$threshold = get_option( 'rawa_usal_threshold', '10' );
 			$duration  = get_option( 'rawa_usal_duration', '1000' );
 			$easing    = get_option( 'rawa_usal_easing', 'ease-out' );
 			$delay     = get_option( 'rawa_usal_delay', 0 );
-			$disable   = get_option( 'rawa_usal_disable', false );
-			$custom    = get_option( 'rawa_usal_custom', '768' );
 			$once      = get_option( 'rawa_usal_once' );
 
-			if ( ! is_array( $disable ) ) {
-				$disable = array();
-			}
 			if ( ! is_array( $once ) ) {
 				$once = array();
 			}
@@ -711,8 +653,6 @@ class Plugin {
 					'duration'  => (int) $duration,
 					'easing'    => $easing,
 					'delay'     => (int) $delay,
-					'disable'   => isset( $disable[0] ) && $disable[0] ? $disable[0] : 'false',
-					'custom'    => (int) $custom,
 					'once'      => ( isset( $once[0] ) && 'enabled' === $once[0] ) ? true : false,
 				)
 			);

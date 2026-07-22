@@ -1,31 +1,10 @@
+import { USAL } from "@ra-widgets-animate/rawa-usal-js";
+
 document.addEventListener("DOMContentLoaded", function() {
   if (typeof rawa_usal === "undefined") {
     return;
   }
   if (!document.querySelector("[data-usal]")) {
-    return;
-  }
-  var disable = rawa_usal.disable;
-  var disableFn;
-  switch (disable) {
-    case "phone":
-      disableFn = "phone";
-      break;
-    case "mobile":
-      disableFn = "mobile";
-      break;
-    case "tablet":
-      disableFn = "tablet";
-      break;
-    case "custom":
-      disableFn = function() {
-        return window.innerWidth < parseInt(rawa_usal.custom);
-      };
-      break;
-    default:
-      disableFn = false;
-  }
-  if (disableFn && (typeof disableFn === "function" ? disableFn() : disableFn)) {
     return;
   }
   window.USAL.config({
