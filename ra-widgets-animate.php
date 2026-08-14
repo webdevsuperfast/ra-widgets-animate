@@ -51,4 +51,6 @@ if ( file_exists( $rawa_autoload ) ) {
  */
 class_alias( Webdevsuperfast\RaWidgetsAnimate\Plugin::class, 'RA_Widgets_Animate' );
 
+register_activation_hook( __FILE__, array( 'Webdevsuperfast\RaWidgetsAnimate\Plugin', 'rawa_cleanup_legacy' ) );
+
 new Webdevsuperfast\RaWidgetsAnimate\Plugin();

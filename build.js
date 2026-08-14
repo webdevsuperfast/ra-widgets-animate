@@ -58,17 +58,6 @@ const builds = [
 		outfile: "admin/js/rawa-admin.min.js",
 		minify: true,
 	},
-	// RAWA Settings JS
-	{
-		entryPoints: ["develop/admin/js/rawa-settings.js"],
-		outfile: "admin/js/rawa-settings.js",
-		minify: false,
-	},
-	{
-		entryPoints: ["develop/admin/js/rawa-settings.js"],
-		outfile: "admin/js/rawa-settings.min.js",
-		minify: true,
-	},
 	// SiteOrigin Admin JS
 	{
 		entryPoints: ["develop/admin/js/siteorigin-admin.js"],

@@ -1,5 +1,4 @@
 import { USAL } from "@ra-widgets-animate/rawa-usal-js";
-
 document.addEventListener("DOMContentLoaded", function() {
   if (typeof rawa_usal === "undefined") {
     return;

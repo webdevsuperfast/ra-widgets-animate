@@ -16,6 +16,7 @@ class Plugin {
 	 * Constructor. Registers all hooks.
 	 */
 	public function __construct() {
+		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_menu', array( $this, 'rawa_create_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'rawa_setup_sections' ) );
 		add_action( 'admin_init', array( $this, 'rawa_setup_fields' ) );
@@ -30,13 +31,12 @@ class Plugin {
 		add_action( 'siteorigin_panel_enqueue_admin_scripts', array( $this, 'rawa_siteorigin_panels_admin_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'rawa_gutenberg_enqueue_scripts' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( RA_WIDGETS_ANIMATE_FILE ), array( $this, 'rawa_plugin_action_links' ) );
-		$this->rawa_cleanup_legacy();
 	}
 
 	/**
 	 * One-time cleanup of legacy AOS options removed in v3.0.
 	 */
-	public function rawa_cleanup_legacy() {
+	public static function rawa_cleanup_legacy() {
 		if ( get_option( 'rawa_v3_cleanup_done' ) ) {
 			return;
 		}
@@ -59,6 +59,13 @@ class Plugin {
 		}
 
 		update_option( 'rawa_v3_cleanup_done', true );
+	}
+
+	/**
+	 * Load plugin textdomain for translations.
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain( 'ra-widgets-animate', false, dirname( plugin_basename( RA_WIDGETS_ANIMATE_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -131,66 +138,66 @@ class Plugin {
 	public function rawa_setup_fields() {
 		$fields = array(
 			array(
-				'uid'          => 'rawa_usal_threshold',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Threshold', 'ra-widgets-animate' ),
-				'type'         => 'number',
-				'min'          => 0,
-				'max'          => 100,
-				'step'         => 1,
-				'supplimental' => __( 'Percentage of element visible to trigger animation (0-100)', 'ra-widgets-animate' ),
-				'default'      => 10,
+				'uid'           => 'rawa_usal_threshold',
+				'section'       => 'usal_settings',
+				'label'         => __( 'Threshold', 'ra-widgets-animate' ),
+				'type'          => 'number',
+				'min'           => 0,
+				'max'           => 100,
+				'step'          => 1,
+				'supplementary' => __( 'Percentage of element visible to trigger animation (0-100)', 'ra-widgets-animate' ),
+				'default'       => 10,
 			),
 			array(
-				'uid'          => 'rawa_usal_duration',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Duration', 'ra-widgets-animate' ),
-				'type'         => 'number',
-				'min'          => 0,
-				'step'         => 100,
-				'supplimental' => __( 'Duration of animation (ms)', 'ra-widgets-animate' ),
-				'default'      => 1000,
+				'uid'           => 'rawa_usal_duration',
+				'section'       => 'usal_settings',
+				'label'         => __( 'Duration', 'ra-widgets-animate' ),
+				'type'          => 'number',
+				'min'           => 0,
+				'step'          => 100,
+				'supplementary' => __( 'Duration of animation (ms)', 'ra-widgets-animate' ),
+				'default'       => 1000,
 			),
 			array(
-				'uid'          => 'rawa_usal_easing',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Easing', 'ra-widgets-animate' ),
-				'type'         => 'select',
-				'supplimental' => __( 'Choose timing function to ease elements in different ways', 'ra-widgets-animate' ),
-				'default'      => 'ease-out',
-				'options'      => Animations::get_easing(),
+				'uid'           => 'rawa_usal_easing',
+				'section'       => 'usal_settings',
+				'label'         => __( 'Easing', 'ra-widgets-animate' ),
+				'type'          => 'select',
+				'supplementary' => __( 'Choose timing function to ease elements in different ways', 'ra-widgets-animate' ),
+				'default'       => 'ease-out',
+				'options'       => Animations::get_easing(),
 			),
 			array(
-				'uid'          => 'rawa_usal_delay',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Delay', 'ra-widgets-animate' ),
-				'type'         => 'number',
-				'min'          => 0,
-				'step'         => 100,
-				'supplimental' => __( 'Delay animation (ms)', 'ra-widgets-animate' ),
-				'default'      => 0,
+				'uid'           => 'rawa_usal_delay',
+				'section'       => 'usal_settings',
+				'label'         => __( 'Delay', 'ra-widgets-animate' ),
+				'type'          => 'number',
+				'min'           => 0,
+				'step'          => 100,
+				'supplementary' => __( 'Delay animation (ms)', 'ra-widgets-animate' ),
+				'default'       => 0,
 			),
 			array(
-				'uid'          => 'rawa_usal_once',
-				'section'      => 'usal_settings',
-				'label'        => __( 'Once', 'ra-widgets-animate' ),
-				'type'         => 'checkbox',
-				'supplimental' => __( 'Choose whether animation should fire once, or every time you scroll up/down to element', 'ra-widgets-animate' ),
-				'default'      => array(),
-				'options'      => array(
+				'uid'           => 'rawa_usal_once',
+				'section'       => 'usal_settings',
+				'label'         => __( 'Once', 'ra-widgets-animate' ),
+				'type'          => 'checkbox',
+				'supplementary' => __( 'Choose whether animation should fire once, or every time you scroll up/down to element', 'ra-widgets-animate' ),
+				'default'       => array(),
+				'options'       => array(
 					'enabled' => __( 'Yes', 'ra-widgets-animate' ),
 				),
 			),
 			array(
-				'uid'          => 'rawa_usal_js',
-				'label'        => __( 'Disable script', 'ra-widgets-animate' ),
-				'section'      => 'usal_scripts',
-				'type'         => 'checkbox',
-				'supplimental' => __( 'Disable USAL script, e.g. already present on your theme or plugin', 'ra-widgets-animate' ),
-				'options'      => array(
+				'uid'           => 'rawa_usal_js',
+				'label'         => __( 'Disable script', 'ra-widgets-animate' ),
+				'section'       => 'usal_scripts',
+				'type'          => 'checkbox',
+				'supplementary' => __( 'Disable USAL script, e.g. already present on your theme or plugin', 'ra-widgets-animate' ),
+				'options'       => array(
 					'enabled' => __( 'Yes', 'ra-widgets-animate' ),
 				),
-				'default'      => array(),
+				'default'       => array(),
 			),
 		);
 
@@ -239,7 +246,7 @@ class Plugin {
 	public function rawa_fields_callback( $arguments ) {
 		$value = get_option( $arguments['uid'] );
 
-		if ( ! $value ) {
+		if ( null === $value ) {
 			$value = $arguments['default'];
 		}
 
@@ -295,9 +302,9 @@ class Plugin {
 		if ( $helper ) {
 			printf( '<span class="helper"> %s</span>', esc_html( $helper ) );
 		}
-		$supplimental = isset( $arguments['supplimental'] ) ? $arguments['supplimental'] : '';
-		if ( $supplimental ) {
-			printf( '<p class="description">%s</p>', esc_html( $supplimental ) );
+		$supplementary = isset( $arguments['supplementary'] ) ? $arguments['supplementary'] : '';
+		if ( $supplementary ) {
+			printf( '<p class="description">%s</p>', esc_html( $supplementary ) );
 		}
 	}
 
@@ -424,13 +431,20 @@ class Plugin {
 	 * @return array
 	 */
 	public function rawa_in_widget_form_update( $instance, $new_instance, $old_instance ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-		$new_instance          = wp_unslash( $new_instance );
-		$instance['animation'] = sanitize_text_field( $new_instance['animation'] );
-		$instance['easing']    = sanitize_text_field( $new_instance['easing'] );
-		$instance['offset']    = (int) $new_instance['offset'];
-		$instance['duration']  = (int) $new_instance['duration'];
-		$instance['delay']     = (int) $new_instance['delay'];
-		$instance['once']      = isset( $new_instance['once'] ) && $new_instance['once'] ? 1 : 0;
+		$new_instance = wp_unslash( $new_instance );
+
+		$animation             = sanitize_text_field( $new_instance['animation'] );
+		$valid_animations      = array_keys( Animations::get_list() );
+		$instance['animation'] = in_array( $animation, $valid_animations, true ) ? $animation : '';
+
+		$easing             = sanitize_text_field( $new_instance['easing'] );
+		$valid_easing       = array_keys( Animations::get_easing() );
+		$instance['easing'] = in_array( $easing, $valid_easing, true ) ? $easing : '';
+
+		$instance['offset']   = (int) $new_instance['offset'];
+		$instance['duration'] = (int) $new_instance['duration'];
+		$instance['delay']    = (int) $new_instance['delay'];
+		$instance['once']     = isset( $new_instance['once'] ) && $new_instance['once'] ? 1 : 0;
 
 		return $instance;
 	}
@@ -444,31 +458,49 @@ class Plugin {
 	public function rawa_dynamic_sidebar_params( $params ) {
 		global $wp_registered_widgets;
 
-		$widget_id  = $params[0]['widget_id'];
+		if ( empty( $params[0]['widget_id'] ) ) {
+			return $params;
+		}
+
+		$widget_id = $params[0]['widget_id'];
+
+		if ( empty( $wp_registered_widgets[ $widget_id ] ) ) {
+			return $params;
+		}
+
 		$widget_obj = $wp_registered_widgets[ $widget_id ];
+
+		if ( empty( $widget_obj['callback'][0]->option_name ) || empty( $widget_obj['params'][0]['number'] ) ) {
+			return $params;
+		}
+
 		$widget_opt = get_option( $widget_obj['callback'][0]->option_name );
 		$widget_num = $widget_obj['params'][0]['number'];
 
+		if ( empty( $widget_opt[ $widget_num ] ) ) {
+			return $params;
+		}
+
+		$instance   = $widget_opt[ $widget_num ];
 		$usal_parts = array();
 
-		if ( isset( $widget_opt[ $widget_num ]['animation'] ) && ! empty( $widget_opt[ $widget_num ]['animation'] ) ) {
-			$usal_animation = $this->rawa_map_animation( $widget_opt[ $widget_num ]['animation'] );
-			$usal_parts[]   = $usal_animation;
+		if ( ! empty( $instance['animation'] ) ) {
+			$usal_parts[] = $this->rawa_map_animation( $instance['animation'] );
 		}
 
-		if ( isset( $widget_opt[ $widget_num ]['duration'] ) && ! empty( $widget_opt[ $widget_num ]['duration'] ) ) {
-			$usal_parts[] = 'duration-' . (int) $widget_opt[ $widget_num ]['duration'];
+		if ( isset( $instance['duration'] ) && '' !== $instance['duration'] ) {
+			$usal_parts[] = 'duration-' . (int) $instance['duration'];
 		}
 
-		if ( isset( $widget_opt[ $widget_num ]['delay'] ) && ! empty( $widget_opt[ $widget_num ]['delay'] ) ) {
-			$usal_parts[] = 'delay-' . (int) $widget_opt[ $widget_num ]['delay'];
+		if ( isset( $instance['delay'] ) && '' !== $instance['delay'] ) {
+			$usal_parts[] = 'delay-' . (int) $instance['delay'];
 		}
 
-		if ( isset( $widget_opt[ $widget_num ]['easing'] ) && ! empty( $widget_opt[ $widget_num ]['easing'] ) ) {
-			$usal_parts[] = 'easing-' . esc_attr( $widget_opt[ $widget_num ]['easing'] );
+		if ( ! empty( $instance['easing'] ) ) {
+			$usal_parts[] = 'easing-' . esc_attr( $instance['easing'] );
 		}
 
-		if ( isset( $widget_opt[ $widget_num ]['once'] ) && $widget_opt[ $widget_num ]['once'] ) {
+		if ( ! empty( $instance['once'] ) ) {
 			$usal_parts[] = 'once';
 		}
 
@@ -677,8 +709,6 @@ class Plugin {
 
 		if ( 'settings_page_rawa_settings' === $current_page->id ) {
 			wp_enqueue_style( 'rawa-settings-css', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/css/rawa-settings.min.css', array(), RA_WIDGETS_ANIMATE_VERSION );
-			wp_register_script( 'rawa-settings-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'admin/js/rawa-settings.min.js', array( 'jquery' ), RA_WIDGETS_ANIMATE_VERSION, true );
-			wp_enqueue_script( 'rawa-settings-js' );
 		}
 	}
 
