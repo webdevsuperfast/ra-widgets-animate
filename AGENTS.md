@@ -26,7 +26,7 @@ npm run watch            # build.js --watch
 
 Main file creates `class_alias` for old `RA_Widgets_Animate` name → `Plugin`. Composer PSR-4 autoload declared (`src/`) but fallback autoloader in plugin file handles missing vendor dir.
 
-AOS→USAL settings migration runs in `Plugin` constructor on every admin page load.
+AOS→USAL settings migration runs via `register_activation_hook` (one-time cleanup of legacy options).
 
 ## JS source files (`develop/`)
 
@@ -34,7 +34,6 @@ AOS→USAL settings migration runs in `Plugin` constructor on every admin page l
 |------|--------|------|
 | `develop/public/js/rawa.js` | `public/js/rawa.js` | Frontend — reads `rawa_usal` localized data, calls `USAL.config()` |
 | `develop/admin/js/rawa-admin.js` | `admin/js/rawa-admin.js` | Classic widgets form toggle |
-| `develop/admin/js/rawa-settings.js` | `admin/js/rawa-settings.js` | Settings page behavior |
 | `develop/admin/js/siteorigin-admin.js` | `admin/js/siteorigin-admin.js` | SiteOrigin Panels animation tab |
 | `develop/admin/js/gutenberg-admin.js` | `admin/js/gutenberg-admin.js` | Block editor — adds animation InspectorControls and `data-usal` attribute via `wp.hooks` filters |
 
@@ -72,5 +71,5 @@ CI enforces header ↔ readme sync on master pushes. Deploy action also validate
 
 ## Skills in `.agents/skills/`
 
-11 skills available for WordPress and workflow tasks (see `skills-lock.json`):
-`caveman`, `fuck-slop`, `git-workflow`, `interface-kit`, `junior-to-senior`, `wp-block-development`, `wp-performance`, `wp-phpstan`, `wp-plugin-development`, `wp-plugin-directory-guidelines`, `wpds`.
+12 skills available for WordPress and workflow tasks (see `skills-lock.json`):
+`caveman`, `code-review`, `git-workflow`, `interface-kit`, `junior-to-senior`, `wayfinder`, `wp-block-development`, `wp-performance`, `wp-phpstan`, `wp-plugin-development`, `wp-plugin-directory-guidelines`, `wpds`.
