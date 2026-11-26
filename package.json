@@ -15,7 +15,7 @@
     "usal": "^2.0.0"
   },
   "devDependencies": {
-    "esbuild": "^0.27.3",
+    "esbuild": "^0.28.2",
     "esbuild-plugin-copy": "^2.1.1"
   },
   "main": "build.js",
