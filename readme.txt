@@ -2,13 +2,13 @@
 Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
-Requires at least: 4.7
+Requires at least: 6.5
 Tested up to: 6.9
 Stable tag: 3.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-
+Animate almost all of your widgets and blocks
 Enhance your WordPress site with smooth scroll-triggered animations for widgets and blocks.
 
 == Description ==
@@ -20,13 +20,12 @@ RA Widgets Animate is a WordPress plugin that adds additional widget fields into
 * Animate almost all of your widgets and blocks
 * Ability to choose animation type
 * Ability to change easing time
-* Ability to change animation offset
+* Ability to change animation threshold
 * Ability to change animation duration
 * Ability to change animation delay
 * Ability to set animation once
-* Ability to disable animation on certain devices and viewports
 * Set global settings via plugin settings
-* Enable/disable plugin scripts and styles via plugin settings
+* Disable the bundled USAL script when another plugin or theme provides it
 
 == Installation ==
 
@@ -37,15 +36,15 @@ RA Widgets Animate is a WordPress plugin that adds additional widget fields into
 
 = Do I need to install SiteOrigin Panels to be able to use the animation? =
 
-No, the fields will attached itself to existing widgets on classic 'Widgets' screen in WordPress. If you have SiteOrigin Panels installed, the 'Animation' tab will be added to SiteOrigin Panels 'Widget Styles'. With version 2.0, an 'Animation' panel is also available within the WordPress block editor.
+No. The fields attach themselves to existing widgets on the classic Widgets screen. If you have SiteOrigin Panels installed, an Animation tab is added to SiteOrigin Panels Widget Styles. Starting from version 2.0, an Animation panel is also available within the WordPress block editor.
 
 = How can I set Ultimate Scroll Animation Library settings globally without having to edit each widgets?
 
 You can set the global settings through `Settings > RA Widgets Animate > Global Settings`.
 
-= I have Ultimate Scroll Animation Library already, how can I disable the USAL script on your plugin to prevent conflict?
+= Can I disable the bundled Ultimate Scroll Animation Library script? =
 
-You can disable Ultimate Scroll Animation Library scripts and styles through `Settings > RA Widgets Animate > Script Settings`.
+You can disable the bundled Ultimate Scroll Animation Library script through `Settings > RA Widgets Animate > Script Settings`. The existing USAL copy must expose `window.USAL` before this plugin configures it.
 
 == Screenshots ==
 
@@ -56,6 +55,13 @@ You can disable Ultimate Scroll Animation Library scripts and styles through `Se
 5. Animation tab inside the block editor.
 
 == Changelog ==
+
+= 3.0 =
+* Fixed frontend module loading when the bundled USAL script is disabled.
+* Fixed animation output for the first widget in each sidebar.
+* Fixed threshold output for widgets and SiteOrigin Panels.
+* Validated numeric settings and preserved custom animation types.
+* Added keyboard-accessible widget controls and reduced-motion support.
 
 = 2.0 =
 * Migrated from Animate On Scroll to Ultimate Scroll Animation Library.
