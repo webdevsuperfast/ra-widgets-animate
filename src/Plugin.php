@@ -16,7 +16,6 @@ class Plugin {
 	 * Constructor. Registers all hooks.
 	 */
 	public function __construct() {
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_menu', array( $this, 'rawa_create_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'rawa_setup_sections' ) );
 		add_action( 'admin_init', array( $this, 'rawa_setup_fields' ) );
@@ -59,13 +58,6 @@ class Plugin {
 		}
 
 		update_option( 'rawa_v3_cleanup_done', true );
-	}
-
-	/**
-	 * Load plugin textdomain for translations.
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'ra-widgets-animate', false, dirname( plugin_basename( RA_WIDGETS_ANIMATE_FILE ) ) . '/languages' );
 	}
 
 	/**
