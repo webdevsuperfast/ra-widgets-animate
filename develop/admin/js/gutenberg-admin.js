@@ -14,28 +14,46 @@ const blockData = window.rawaBlockData || {
 	animationMap: {},
 };
 
+function normalizeUsalNumber( value, min, max ) {
+	if ( value === "" || value === null || typeof value === "undefined" ) {
+		return null;
+	}
+
+	if ( String( value ).trim() === "" ) {
+		return null;
+	}
+
+	const number = Number( value );
+	return Number.isFinite( number ) ? Math.min( max, Math.max( min, number ) ) : null;
+}
+
 function buildUsalAttributes( attrs ) {
 	const parts = [];
+	const hasAnimation = Object.prototype.hasOwnProperty.call( blockData.animations, attrs.rawaAnimationType );
 
-	if ( attrs.rawaAnimationType ) {
+	if ( hasAnimation && attrs.rawaAnimationType ) {
 		const mapped = blockData.animationMap[ attrs.rawaAnimationType ] || attrs.rawaAnimationType;
 		parts.push( mapped );
 	}
 
-	if ( attrs.rawaAnimationDuration && attrs.rawaAnimationDuration !== "0" ) {
-		parts.push( "duration-" + parseInt( attrs.rawaAnimationDuration ) );
+	const duration = normalizeUsalNumber( attrs.rawaAnimationDuration, 0, Number.MAX_SAFE_INTEGER );
+	const delay = normalizeUsalNumber( attrs.rawaAnimationDelay, 0, Number.MAX_SAFE_INTEGER );
+	const threshold = normalizeUsalNumber( attrs.rawaAnimationOffset, 0, 100 );
+
+	if ( duration !== null && duration !== 0 ) {
+		parts.push( "duration-" + duration );
 	}
 
-	if ( attrs.rawaAnimationDelay ) {
-		parts.push( "delay-" + parseInt( attrs.rawaAnimationDelay ) );
+	if ( delay !== null && delay !== 0 ) {
+		parts.push( "delay-" + delay );
 	}
 
-	if ( attrs.rawaAnimationEasing ) {
-		parts.push( "easing-" + attrs.rawaAnimationEasing );
+	if ( attrs.rawaAnimationEasing && Object.prototype.hasOwnProperty.call( blockData.easing, attrs.rawaAnimationEasing ) ) {
+		parts.push( "easing-[" + attrs.rawaAnimationEasing + "]" );
 	}
 
-	if ( attrs.rawaAnimationOffset ) {
-		parts.push( "threshold-" + parseInt( attrs.rawaAnimationOffset ) );
+	if ( threshold !== null ) {
+		parts.push( "threshold-" + threshold );
 	}
 
 	if ( attrs.rawaAnimationOnce ) {
@@ -130,6 +148,10 @@ const withAnimationControls = createHigherOrderComponent(
 										onChange={ ( value ) =>
 											setAttributes( { rawaAnimationOffset: value } )
 										}
+										type="number"
+										min={ 0 }
+										max={ 100 }
+										step={ 1 }
 										help={ __( "Percentage of element visible to trigger (0-100)" ) }
 									/>
 									<TextControl
@@ -138,6 +160,9 @@ const withAnimationControls = createHigherOrderComponent(
 										onChange={ ( value ) =>
 											setAttributes( { rawaAnimationDuration: value } )
 										}
+										type="number"
+										min={ 0 }
+										step={ 100 }
 										help={ __( "Animation duration in ms" ) }
 									/>
 									<TextControl
@@ -146,6 +171,9 @@ const withAnimationControls = createHigherOrderComponent(
 										onChange={ ( value ) =>
 											setAttributes( { rawaAnimationDelay: value } )
 										}
+										type="number"
+										min={ 0 }
+										step={ 100 }
 										help={ __( "Animation delay in ms" ) }
 									/>
 									<ToggleControl

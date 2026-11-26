@@ -28,12 +28,22 @@
 }
 
 .rawa-fields .rawa-toggle {
-	font-size: 13px;
+	display: block;
+	width: 100%;
+	font-size: 0.8125rem;
+	font-family: inherit;
+	color: inherit;
+	text-align: left;
 	padding: 10px;
 	margin: 0;
 	background: #f1f1f1;
 	border: 1px solid #ddd;
 	cursor: pointer;
+}
+
+.rawa-fields .rawa-toggle:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
 }
 
 .rawa-fields .rawa-toggle:hover {
@@ -75,7 +85,7 @@
 }
 
 .rawa-fields span {
-	font-size: 12px;
+	font-size: 0.75rem;
 	display: block;
 	margin-top: 5px;
 	margin-bottom: 5px;
@@ -89,4 +99,10 @@
 
 .rawa-fields label span {
 	font-weight: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rawa-fields .rawa-toggle::before {
+		transition: none;
+	}
 }
