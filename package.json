@@ -12,7 +12,7 @@
   "author": "Rotsen Mark Acob",
   "license": "GPL-2.0",
   "dependencies": {
-    "usal": "^2.0.0"
+    "usal": "^2.0.1"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
