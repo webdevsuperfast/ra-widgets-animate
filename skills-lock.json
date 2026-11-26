@@ -1,77 +1,89 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "caveman": {
       "source": "JuliusBrussee/skills",
       "sourceType": "github",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "1902fa0b569912d0c05736d8d98a72097d9b82719aac88c0c1d03bb546f9176d"
+      "computedHash": "05067ea4a358143719258f0a29df1969aba49423dcc5ffb6d75e3c69d85e7313",
+      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
     },
     "code-review": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "1d5e7242a98674635be79ab310cdda0e555d36a9903d2526ebf4263d0b7997ca"
+      "computedHash": "ce86b40a3d1648a0018b712f0c70704e6c2316b2a9b9e915ab116916a31273dc",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
     },
     "git-workflow": {
       "source": "netresearch/git-workflow-skill",
       "sourceType": "github",
       "skillPath": "skills/git-workflow/SKILL.md",
-      "computedHash": "3f6e39f98870477d33e0d71d3429a687b1cf9d6deaec8eb934890463879fe995"
+      "computedHash": "d48748c70aca12965c452d29a22eaf99ce3ff212054706d9ccb90de4c7ab886f",
+      "commit": "1d8b8955cebb8261fc380caa197300d6a4de66de"
     },
     "interface-kit": {
       "source": "JuliusBrussee/skills",
       "sourceType": "github",
       "skillPath": "skills/interface-kit/SKILL.md",
-      "computedHash": "4a0a01c7e6954a89749869d5daf2394ef953f21a30ca5c1238bfd2139a1d1847"
+      "computedHash": "ee861670eae37d6b9e5b7cf4be69a63449512ff86faeda19c263d52197a49e0b",
+      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
     },
     "junior-to-senior": {
       "source": "JuliusBrussee/skills",
       "sourceType": "github",
       "skillPath": "skills/junior-to-senior/SKILL.md",
-      "computedHash": "816d1cbcefd81bbd69628d04a7d67fe2762d63fb81092e0914c721d43fcd91fb"
+      "computedHash": "131b5de7d0603b90b8569aeab2cb108388d559c97929784698d2268045f40a97",
+      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
     },
     "wayfinder": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "computedHash": "f343ecf46157cb645a5494644418308ad95391e9fc696faa47ae5a412bf5f6e4"
+      "computedHash": "bd82983c105881f6cb0c15e5d029c0d5fca756939b69eebe94e49003069a276f",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
     },
     "wp-block-development": {
       "source": "Wordpress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wp-block-development/SKILL.md",
-      "computedHash": "4592e2b8922bb2330d620550b6434fb1992908ab04cb24de2f704166d5012aa9"
+      "computedHash": "4cb32f4b4627616678039607e05431153788c196f5283b7d2139dc411caa1edb",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     },
     "wp-performance": {
       "source": "Wordpress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wp-performance/SKILL.md",
-      "computedHash": "f1301a1224bcb3247af9757749b2fd593fe4850e3b1ef2483cac472eb1fcc993"
+      "computedHash": "86a5cd8d634b60870eaacccf3cada1537caf00c3fa5ff015f06b47423baea755",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     },
     "wp-phpstan": {
       "source": "WordPress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wp-phpstan/SKILL.md",
-      "computedHash": "19c1808bafda2f5b929b0fa899a5d3ff138d8fdf79e332056cca28fc358a4d82"
+      "computedHash": "67cc775b1b54f0bd882443909810b59fbc51a44ab757acf3b143aed7b3ca43f1",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     },
     "wp-plugin-development": {
       "source": "WordPress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wp-plugin-development/SKILL.md",
-      "computedHash": "2660f4c284157490fabc02493b5c2cbd13fb37d4f1eac149b4064e7d1900f3c5"
+      "computedHash": "dbfe220976e2eec5dc90aef6163a873e2cea000bbe007de44d1f7949a4cf4ee6",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     },
     "wp-plugin-directory-guidelines": {
       "source": "WordPress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wp-plugin-directory-guidelines/SKILL.md",
-      "computedHash": "19c6227f6bae3827718f1091298cded0474ebedfcc5e5b1013a8650620a259fe"
+      "computedHash": "d8da545c30a48ed02a7b40f38cf60a71672aa721293f57493768ff35512e836b",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     },
     "wpds": {
       "source": "Wordpress/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/wpds/SKILL.md",
-      "computedHash": "4759a50656e902bf725154827df39d9527fd46e5eb6544882f11433bf405d7bb"
+      "computedHash": "a05ae1d12d083ac3ed85ab50dfabdcab6d437cc87ecda2378bef6eb1aedb25db",
+      "commit": "32ea909f7d01be2e08fee6aff6ae449a42b9b34f"
     }
   }
 }
