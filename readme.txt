@@ -3,7 +3,7 @@ Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Stable tag: 3.0
 Requires PHP: 7.2
 License: GPLv2 or later
@@ -68,7 +68,7 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 * Added Gutenberg block editor support.
 * Implemented WordPress coding standards.
 
-= 1.1.9.1 = 
+= 1.1.9.1 =
 * Fixed undefined constant
 * Added missing js, css files
 
@@ -93,7 +93,7 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 * Changed style and script filenames and paths.
 * Fixed `.rawa-fields` from closing on `widgets update`.
 * Added admin script and style to `Customizer` screen.
-* Fixed `disable` object name returning array instead of string.  
+* Fixed `disable` object name returning array instead of string.
 * Admin style changes.
 
 = 1.1.4 =
@@ -105,7 +105,7 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 = 1.1.2 =
 * Renamed app.js to rawa.js, trying to fixed missing js files on SVN commit
 
-= 1.1.1 = 
+= 1.1.1 =
 * Fixing missing js files
 
 = 1.1 =
