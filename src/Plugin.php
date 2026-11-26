@@ -215,7 +215,9 @@ class Plugin {
 				$field['uid'],
 				array(
 					'type'              => $field['type'],
-					'sanitize_callback' => array( $this, 'rawa_sanitize_callback' ),
+					'sanitize_callback' => function ( $value ) use ( $field ) {
+						return $this->rawa_sanitize_callback( $value, $field );
+					},
 					'default'           => $field['default'],
 				)
 			);
@@ -226,15 +228,40 @@ class Plugin {
 	 * Sanitize callback for settings fields.
 	 *
 	 * @param mixed $value Field value.
+	 * @param array $field Field configuration.
 	 * @return mixed
 	 */
-	public function rawa_sanitize_callback( $value ) {
+	public function rawa_sanitize_callback( $value, $field = array() ) {
+		if ( 'number' === ( $field['type'] ?? '' ) ) {
+			if ( ! is_numeric( $value ) ) {
+				return $field['default'];
+			}
+
+			$number = (int) $value;
+			$number = max( (int) $field['min'], $number );
+
+			if ( isset( $field['max'] ) ) {
+				$number = min( (int) $field['max'], $number );
+			}
+
+			return $number;
+		}
+
+		if ( 'select' === ( $field['type'] ?? '' ) ) {
+			$value = sanitize_text_field( $value );
+			return array_key_exists( $value, $field['options'] ) ? $value : $field['default'];
+		}
+
+		if ( 'checkbox' === ( $field['type'] ?? '' ) ) {
+			$allowed = array_keys( $field['options'] );
+			$values  = is_array( $value ) ? array_map( 'sanitize_text_field', $value ) : array();
+			return array_values( array_intersect( $allowed, $values ) );
+		}
+
 		if ( is_array( $value ) ) {
 			return array_map( 'sanitize_text_field', $value );
 		}
-		if ( is_numeric( $value ) ) {
-			return (int) $value;
-		}
+
 		return sanitize_text_field( $value );
 	}
 
@@ -373,11 +400,13 @@ class Plugin {
 
 		$animations = apply_filters( 'rawa_animations', Animations::get_list() );
 		$easing     = Animations::get_easing();
+		$toggle_id  = $widget_obj->get_field_id( 'animation-toggle' );
+		$fields_id  = $widget_obj->get_field_id( 'animation-fields' );
 		?>
 		<div class="rawa-clearfix"></div>
 		<div class="rawa-fields">
-			<h3 class="rawa-toggle"><?php esc_html_e( 'Animation Settings', 'ra-widgets-animate' ); ?></h3>
-			<div class="rawa-field" style="display: none;">
+			<button type="button" class="rawa-toggle" id="<?php echo esc_attr( $toggle_id ); ?>" aria-expanded="false" aria-controls="<?php echo esc_attr( $fields_id ); ?>"><?php esc_html_e( 'Animation Settings', 'ra-widgets-animate' ); ?></button>
+			<div class="rawa-field" id="<?php echo esc_attr( $fields_id ); ?>" style="display: none;">
 				<p>
 					<label for="<?php echo esc_attr( $widget_obj->get_field_id( 'animation' ) ); ?>"><?php esc_html_e( 'Animation:', 'ra-widgets-animate' ); ?></label>
 					<select class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'animation' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'animation' ) ); ?>">
@@ -397,18 +426,18 @@ class Plugin {
 					<span><em><?php esc_html_e( 'Choose timing function to ease elements in different ways.', 'ra-widgets-animate' ); ?></em></span>
 				</p>
 				<p>
-					<label for="<?php echo esc_attr( $widget_obj->get_field_id( 'offset' ) ); ?>"><?php esc_html_e( 'Offset:', 'ra-widgets-animate' ); ?></label>
-					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'offset' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'offset' ) ); ?>" value="<?php echo esc_attr( $instance['offset'] ); ?>" type="number" />
-					<span><em><?php esc_html_e( 'Change offset to trigger animations sooner or later (px).', 'ra-widgets-animate' ); ?></em></span>
+					<label for="<?php echo esc_attr( $widget_obj->get_field_id( 'offset' ) ); ?>"><?php esc_html_e( 'Threshold:', 'ra-widgets-animate' ); ?></label>
+					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'offset' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'offset' ) ); ?>" value="<?php echo esc_attr( $instance['offset'] ); ?>" type="number" min="0" max="100" step="1" />
+					<span><em><?php esc_html_e( 'Percentage of element visible to trigger animation (0-100).', 'ra-widgets-animate' ); ?></em></span>
 				</p>
 				<p>
 					<label for="<?php echo esc_attr( $widget_obj->get_field_id( 'duration' ) ); ?>"><?php esc_html_e( 'Duration:', 'ra-widgets-animate' ); ?></label>
-					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'duration' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'duration' ) ); ?>" value="<?php echo esc_attr( $instance['duration'] ); ?>" type="number" />
+					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'duration' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'duration' ) ); ?>" value="<?php echo esc_attr( $instance['duration'] ); ?>" type="number" min="0" step="100" />
 					<span><em><?php esc_html_e( 'Duration of animation (ms).', 'ra-widgets-animate' ); ?></em></span>
 				</p>
 				<p>
 					<label for="<?php echo esc_attr( $widget_obj->get_field_id( 'delay' ) ); ?>"><?php esc_html_e( 'Delay:', 'ra-widgets-animate' ); ?></label>
-					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'delay' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'delay' ) ); ?>" value="<?php echo esc_attr( $instance['delay'] ); ?>" type="number" />
+					<input class="widefat" id="<?php echo esc_attr( $widget_obj->get_field_id( 'delay' ) ); ?>" name="<?php echo esc_attr( $widget_obj->get_field_name( 'delay' ) ); ?>" value="<?php echo esc_attr( $instance['delay'] ); ?>" type="number" min="0" step="100" />
 					<span><em><?php esc_html_e( 'Delay animation (ms).', 'ra-widgets-animate' ); ?></em></span>
 				</p>
 				<p>
@@ -433,18 +462,26 @@ class Plugin {
 	public function rawa_in_widget_form_update( $instance, $new_instance, $old_instance ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		$new_instance = wp_unslash( $new_instance );
 
-		$animation             = sanitize_text_field( $new_instance['animation'] );
-		$valid_animations      = array_keys( Animations::get_list() );
+		$animation             = sanitize_text_field( $new_instance['animation'] ?? '' );
+		$valid_animations      = array_keys( apply_filters( 'rawa_animations', Animations::get_list() ) );
 		$instance['animation'] = in_array( $animation, $valid_animations, true ) ? $animation : '';
 
-		$easing             = sanitize_text_field( $new_instance['easing'] );
+		$easing             = sanitize_text_field( $new_instance['easing'] ?? '' );
 		$valid_easing       = array_keys( Animations::get_easing() );
 		$instance['easing'] = in_array( $easing, $valid_easing, true ) ? $easing : '';
 
-		$instance['offset']   = (int) $new_instance['offset'];
-		$instance['duration'] = (int) $new_instance['duration'];
-		$instance['delay']    = (int) $new_instance['delay'];
-		$instance['once']     = isset( $new_instance['once'] ) && $new_instance['once'] ? 1 : 0;
+		$limits = array(
+			'offset'   => array( 0, 100 ),
+			'duration' => array( 0, PHP_INT_MAX ),
+			'delay'    => array( 0, PHP_INT_MAX ),
+		);
+
+		foreach ( $limits as $field => $range ) {
+			$value              = $new_instance[ $field ] ?? '';
+			$instance[ $field ] = is_numeric( $value ) ? max( $range[0], min( $range[1], (int) $value ) ) : '';
+		}
+
+		$instance['once'] = isset( $new_instance['once'] ) && $new_instance['once'] ? 1 : 0;
 
 		return $instance;
 	}
@@ -470,7 +507,7 @@ class Plugin {
 
 		$widget_obj = $wp_registered_widgets[ $widget_id ];
 
-		if ( empty( $widget_obj['callback'][0]->option_name ) || empty( $widget_obj['params'][0]['number'] ) ) {
+		if ( ! isset( $widget_obj['callback'][0]->option_name, $widget_obj['params'][0]['number'] ) ) {
 			return $params;
 		}
 
@@ -483,21 +520,26 @@ class Plugin {
 
 		$instance   = $widget_opt[ $widget_num ];
 		$usal_parts = array();
+		$animation  = sanitize_text_field( $instance['animation'] ?? '' );
+		$animations = array_keys( apply_filters( 'rawa_animations', Animations::get_list() ) );
 
-		if ( ! empty( $instance['animation'] ) ) {
-			$usal_parts[] = $this->rawa_map_animation( $instance['animation'] );
+		if ( in_array( $animation, $animations, true ) ) {
+			$usal_parts[] = $this->rawa_map_animation( $animation );
 		}
 
-		if ( isset( $instance['duration'] ) && '' !== $instance['duration'] ) {
-			$usal_parts[] = 'duration-' . (int) $instance['duration'];
+		foreach ( array( 'duration', 'delay' ) as $field ) {
+			if ( isset( $instance[ $field ] ) && is_numeric( $instance[ $field ] ) ) {
+				$usal_parts[] = $field . '-' . max( 0, (int) $instance[ $field ] );
+			}
 		}
 
-		if ( isset( $instance['delay'] ) && '' !== $instance['delay'] ) {
-			$usal_parts[] = 'delay-' . (int) $instance['delay'];
+		if ( isset( $instance['offset'] ) && is_numeric( $instance['offset'] ) ) {
+			$usal_parts[] = 'threshold-' . max( 0, min( 100, (int) $instance['offset'] ) );
 		}
 
-		if ( ! empty( $instance['easing'] ) ) {
-			$usal_parts[] = 'easing-' . esc_attr( $instance['easing'] );
+		$easing = sanitize_text_field( $instance['easing'] ?? '' );
+		if ( array_key_exists( $easing, Animations::get_easing() ) && '' !== $easing ) {
+			$usal_parts[] = 'easing-[' . $easing . ']';
 		}
 
 		if ( ! empty( $instance['once'] ) ) {
@@ -507,7 +549,7 @@ class Plugin {
 		if ( ! empty( $usal_parts ) ) {
 			$usal_value                 = implode( ' ', $usal_parts );
 			$attr_string                = ' data-usal="' . esc_attr( $usal_value ) . '">';
-			$params[0]['before_widget'] = preg_replace( '/>$/', $attr_string, $params[0]['before_widget'], 1 );
+			$params[0]['before_widget'] = preg_replace( '/>\s*$/', $attr_string, (string) $params[0]['before_widget'], 1 );
 		}
 
 		return $params;
@@ -614,36 +656,43 @@ class Plugin {
 	 * @return array
 	 */
 	public function rawa_siteorigin_style_attributes( $atts, $value ) {
-		if ( empty( $value['animation_type'] ) ) {
+		$animation        = sanitize_text_field( $value['animation_type'] ?? '' );
+		$valid_animations = array_keys( apply_filters( 'rawa_animations', Animations::get_list() ) );
+
+		if ( ! in_array( $animation, $valid_animations, true ) ) {
 			return $atts;
 		}
 
-		$usal_parts = array();
+		$usal_parts = array( $this->rawa_map_animation( $animation ) );
 
-		if ( ! empty( $value['animation_type'] ) ) {
-			$usal_animation = $this->rawa_map_animation( $value['animation_type'] );
-			$usal_parts[]   = $usal_animation;
+		foreach (
+			array(
+				'animation_duration' => 'duration',
+				'animation_delay'    => 'delay',
+			) as $field => $token
+		) {
+			if ( isset( $value[ $field ] ) && is_numeric( $value[ $field ] ) ) {
+				$number = max( 0, (int) $value[ $field ] );
+				if ( 0 !== $number ) {
+					$usal_parts[] = $token . '-' . $number;
+				}
+			}
 		}
 
-		if ( ! empty( $value['animation_duration'] ) && '0' !== $value['animation_duration'] ) {
-			$usal_parts[] = 'duration-' . (int) $value['animation_duration'];
+		if ( isset( $value['animation_offset'] ) && is_numeric( $value['animation_offset'] ) ) {
+			$usal_parts[] = 'threshold-' . max( 0, min( 100, (int) $value['animation_offset'] ) );
 		}
 
-		if ( ! empty( $value['animation_delay'] ) ) {
-			$usal_parts[] = 'delay-' . (int) $value['animation_delay'];
-		}
-
-		if ( ! empty( $value['animation_easing'] ) ) {
-			$usal_parts[] = 'easing-' . esc_attr( $value['animation_easing'] );
+		$easing = sanitize_text_field( $value['animation_easing'] ?? '' );
+		if ( array_key_exists( $easing, Animations::get_easing() ) && '' !== $easing ) {
+			$usal_parts[] = 'easing-[' . $easing . ']';
 		}
 
 		if ( ! empty( $value['animation_once'] ) ) {
 			$usal_parts[] = 'once';
 		}
 
-		if ( ! empty( $usal_parts ) ) {
-			$atts['data-usal'] = implode( ' ', $usal_parts );
-		}
+		$atts['data-usal'] = implode( ' ', $usal_parts );
 
 		return $atts;
 	}
@@ -659,35 +708,44 @@ class Plugin {
 		}
 
 		if ( ! is_admin() ) {
-			wp_register_script_module( '@ra-widgets-animate/rawa-usal-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/usal.min.js' );
+			$dependencies = array();
 
 			if ( ! isset( $scripts[0] ) || 'enabled' !== $scripts[0] ) {
+				wp_register_script_module( '@ra-widgets-animate/rawa-usal-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/usal.min.js' );
 				wp_enqueue_script_module( '@ra-widgets-animate/rawa-usal-js' );
+				$dependencies[] = '@ra-widgets-animate/rawa-usal-js';
 			}
 
-			wp_enqueue_script_module( '@ra-widgets-animate/rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', array( '@ra-widgets-animate/rawa-usal-js' ) );
-
-			$threshold = get_option( 'rawa_usal_threshold', '10' );
-			$duration  = get_option( 'rawa_usal_duration', '1000' );
+			$threshold = max( 0, min( 100, (int) get_option( 'rawa_usal_threshold', 10 ) ) );
+			$duration  = max( 0, (int) get_option( 'rawa_usal_duration', 1000 ) );
 			$easing    = get_option( 'rawa_usal_easing', 'ease-out' );
-			$delay     = get_option( 'rawa_usal_delay', 0 );
+			$delay     = max( 0, (int) get_option( 'rawa_usal_delay', 0 ) );
 			$once      = get_option( 'rawa_usal_once' );
+
+			if ( ! is_string( $easing ) || ! array_key_exists( $easing, Animations::get_easing() ) || '' === $easing ) {
+				$easing = 'ease-out';
+			}
 
 			if ( ! is_array( $once ) ) {
 				$once = array();
 			}
 
-			wp_localize_script(
-				'rawa-app-js',
-				'rawa_usal',
-				array(
-					'threshold' => (int) $threshold,
-					'duration'  => (int) $duration,
-					'easing'    => $easing,
-					'delay'     => (int) $delay,
-					'once'      => ( isset( $once[0] ) && 'enabled' === $once[0] ) ? true : false,
-				)
+			wp_register_script( 'rawa-config-js', false, array(), RA_WIDGETS_ANIMATE_VERSION, true );
+			wp_add_inline_script(
+				'rawa-config-js',
+				'window.rawa_usal = ' . wp_json_encode(
+					array(
+						'threshold' => $threshold,
+						'duration'  => $duration,
+						'easing'    => $easing,
+						'delay'     => $delay,
+						'once'      => ( isset( $once[0] ) && 'enabled' === $once[0] ),
+					)
+				) . ';',
+				'after'
 			);
+			wp_enqueue_script( 'rawa-config-js' );
+			wp_enqueue_script_module( '@ra-widgets-animate/rawa-app-js', plugin_dir_url( RA_WIDGETS_ANIMATE_FILE ) . 'public/js/rawa.min.js', $dependencies );
 		}
 	}
 
