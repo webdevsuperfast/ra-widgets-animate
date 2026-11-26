@@ -1,19 +1,29 @@
-import { USAL } from "@ra-widgets-animate/rawa-usal-js";
-document.addEventListener("DOMContentLoaded", function() {
-  if (typeof rawa_usal === "undefined") {
+function configureUsal() {
+  const settings = window.rawa_usal;
+  const elements = document.querySelectorAll("[data-usal]");
+  if (!settings || elements.length === 0) {
     return;
   }
-  if (!document.querySelector("[data-usal]")) {
+  if (!window.USAL || typeof window.USAL.config !== "function") {
+    return;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    elements.forEach((element) => element.removeAttribute("data-usal"));
     return;
   }
   window.USAL.config({
     defaults: {
-      duration: parseInt(rawa_usal.duration),
-      delay: parseInt(rawa_usal.delay),
-      threshold: parseInt(rawa_usal.threshold),
-      easing: rawa_usal.easing
+      duration: Number(settings.duration),
+      delay: Number(settings.delay),
+      threshold: Number(settings.threshold),
+      easing: settings.easing
     },
     observersDelay: 50,
-    once: rawa_usal.once
+    once: Boolean(settings.once)
   });
-});
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", configureUsal, { capture: true, once: true });
+} else {
+  configureUsal();
+}
