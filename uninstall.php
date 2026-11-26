@@ -9,7 +9,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$options = array(
+$rawa_options = array(
 	'rawa_usal_threshold',
 	'rawa_usal_duration',
 	'rawa_usal_easing',
@@ -19,6 +19,6 @@ $options = array(
 	'rawa_v3_cleanup_done',
 );
 
-foreach ( $options as $option ) {
-	delete_option( $option );
+foreach ( $rawa_options as $rawa_option ) {
+	delete_option( $rawa_option );
 }
