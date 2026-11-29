@@ -8,40 +8,12 @@
       "computedHash": "05067ea4a358143719258f0a29df1969aba49423dcc5ffb6d75e3c69d85e7313",
       "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
     },
-    "code-review": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "ce86b40a3d1648a0018b712f0c70704e6c2316b2a9b9e915ab116916a31273dc",
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
-    },
     "git-workflow": {
       "source": "netresearch/git-workflow-skill",
       "sourceType": "github",
       "skillPath": "skills/git-workflow/SKILL.md",
-      "computedHash": "d48748c70aca12965c452d29a22eaf99ce3ff212054706d9ccb90de4c7ab886f",
-      "commit": "1d8b8955cebb8261fc380caa197300d6a4de66de"
-    },
-    "interface-kit": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
-      "skillPath": "skills/interface-kit/SKILL.md",
-      "computedHash": "ee861670eae37d6b9e5b7cf4be69a63449512ff86faeda19c263d52197a49e0b",
-      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
-    },
-    "junior-to-senior": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
-      "skillPath": "skills/junior-to-senior/SKILL.md",
-      "computedHash": "131b5de7d0603b90b8569aeab2cb108388d559c97929784698d2268045f40a97",
-      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d"
-    },
-    "wayfinder": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "computedHash": "bd82983c105881f6cb0c15e5d029c0d5fca756939b69eebe94e49003069a276f",
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+      "computedHash": "bb26c485ca0a4db8a26c3d9b984d3d5dea29731231ea97a15dae11851e0b26ab",
+      "commit": "4d4d3f046210588a2e63947dece3958e5bc8e9b7"
     },
     "wp-block-development": {
       "source": "Wordpress/agent-skills",
