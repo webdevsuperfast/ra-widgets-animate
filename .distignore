@@ -1,6 +1,12 @@
 # Ignored Files & Folders
 
 /.wordpress-org
+/AGENTS.md
+/skills-lock.json
+/.claude
+/.agents
+/.gitattributes
+/scripts
 /.git
 /.github
 /node_modules
