@@ -1,19 +1,59 @@
-name: Deploy to WordPress.org
+name: Deploy
 
 on:
+  pull_request:
+    branches:
+      - "master"
   push:
+    branches:
+      - "master"
     tags:
       - "*"
 
+permissions:
+  contents: read
+
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  lint:
+    name: PHPCS Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.0"
+          extensions: mbstring, openssl, json, dom, curl
+          tools: composer
+
+      - name: Install Dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run PHPCS
+        run: vendor/bin/phpcs
+
+  build:
+    name: Build
+    needs: lint
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.0"
+          extensions: mbstring, openssl, json, dom, curl
+          tools: composer
+
+      - name: Verify version consistency
+        run: bash scripts/check-version.sh "$GITHUB_REF_NAME"
 
       - uses: actions/setup-node@v4
         with:
@@ -22,24 +62,89 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      - name: Check committed assets match build output
+        run: git diff --exit-code
 
-      - name: Validate readme.txt stable tag matches git tag
+      - name: Create Archive
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          STABLE=$(grep -oP '(?<=^Stable tag: ).*' readme.txt)
-          if [ "$TAG" != "$STABLE" ]; then
-            echo "Tag $TAG != readme.txt Stable tag $STABLE"
+          SLUG="ra-widgets-animate"
+          mkdir -p "dist/${SLUG}"
+          rsync -a \
+            --exclude-from=.distignore \
+            --exclude=/dist/ \
+            ./ "dist/${SLUG}/"
+          ( cd dist && zip -r -X "../${SLUG}.zip" "$SLUG" )
+
+      - name: Verify Archive Layout
+        run: |
+          SLUG="ra-widgets-animate"
+          ARCHIVE_FILES=$(unzip -Z1 "${SLUG}.zip")
+          TOP_LEVEL=$(printf '%s\n' "${ARCHIVE_FILES}" | cut -d/ -f1 | sort -u)
+
+          if [ "${TOP_LEVEL}" != "${SLUG}" ]; then
+            echo "::error::Archive must contain exactly one top-level directory named ${SLUG} (found: ${TOP_LEVEL})"
             exit 1
           fi
 
-      - name: Validate plugin header version
-        run: |
-          grep -q "Version:.*${GITHUB_REF_NAME#v}" ra-widgets-animate.php || {
-            echo "Plugin header version mismatch"
-            exit 1
-          }
+          for FILE in \
+            ra-widgets-animate.php \
+            uninstall.php \
+            public/js/rawa.min.js \
+            public/js/usal.min.js \
+            admin/js/rawa-admin.min.js \
+            admin/js/siteorigin-admin.min.js \
+            admin/js/gutenberg-admin.min.js \
+            admin/css/rawa-admin.min.css \
+            admin/css/rawa-settings.min.css; do
+            if ! printf '%s\n' "${ARCHIVE_FILES}" | grep -Fqx "${SLUG}/${FILE}"; then
+              echo "::error::Archive is missing ${SLUG}/${FILE}"
+              exit 1
+            fi
+          done
 
-      - uses: 10up/action-wordpress-plugin-deploy@2.2.0
+          echo "Archive layout verified"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ra-widgets-animate-zip
+          path: ra-widgets-animate.zip
+          if-no-files-found: error
+
+  wordpress_org:
+    name: Deploy to WordPress.org
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Deploy plugin
+        uses: 10up/action-wordpress-plugin-deploy@stable
         env:
           SVN_USERNAME: ${{ secrets.WP_PLUGIN_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WP_PLUGIN_SVN_PASSWORD }}
+          SLUG: ra-widgets-animate
+
+  release:
+    name: Create Release
+    needs: [build, wordpress_org]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ra-widgets-animate-zip
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ra-widgets-animate.zip
+          fail_on_unmatched_files: true

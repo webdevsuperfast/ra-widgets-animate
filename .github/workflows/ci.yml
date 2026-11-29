@@ -8,6 +8,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -16,14 +19,15 @@ jobs:
   php-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.0"
+          extensions: mbstring, openssl, json, dom, curl
           tools: composer
 
-      - run: composer install --no-interaction
+      - run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: PHPCS
         run: vendor/bin/phpcs
@@ -31,7 +35,7 @@ jobs:
   build-verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -47,13 +51,7 @@ jobs:
     if: github.ref_type == 'branch' && github.ref_name == 'master'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Validate plugin header matches readme.txt
-        run: |
-          PHP_VER=$(grep -oP '(?<=^\s\*\sVersion:\s+).*' ra-widgets-animate.php)
-          STABLE=$(grep -oP '(?<=^Stable tag: ).*' readme.txt)
-          if [ "$PHP_VER" != "$STABLE" ]; then
-            echo "Plugin version $PHP_VER != readme.txt $STABLE"
-            exit 1
-          fi
+      - name: Validate version consistency
+        run: scripts/check-version.sh
