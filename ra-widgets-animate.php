@@ -3,7 +3,7 @@
  * Plugin Name: RA Widgets Animate
  * Plugin URI:  https://github.com/webdevsuperfast/ra-widgets-animate
  * Description: Animate widgets and Gutenberg blocks using USAL.js library.
- * Version:     3.0
+ * Version:     2.0
  * Author:      Rotsen Mark Acob
  * Author URI:  https://www.rotsenacob.com
  * License:     GPL-2.0-or-later
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RA_WIDGETS_ANIMATE_VERSION', '3.0' );
+define( 'RA_WIDGETS_ANIMATE_VERSION', '2.0' );
 define( 'RA_WIDGETS_ANIMATE_FILE', __FILE__ );
 
 $rawa_autoload = __DIR__ . '/vendor/autoload.php';

@@ -49,7 +49,7 @@ A: You can disable the bundled Ultimate Scroll Animation Library script through 
 
 ## Changelog
 
-3.0
+2.1
 
 - Fixed frontend module loading when the bundled USAL script is disabled.
 - Fixed animation output for the first widget in each sidebar.

@@ -4,7 +4,7 @@ Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.0
+Stable tag: 2.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -55,13 +55,6 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 5. Animation tab inside the block editor.
 
 == Changelog ==
-
-= 3.0 =
-* Fixed frontend module loading when the bundled USAL script is disabled.
-* Fixed animation output for the first widget in each sidebar.
-* Fixed threshold output for widgets and SiteOrigin Panels.
-* Validated numeric settings and preserved custom animation types.
-* Added keyboard-accessible widget controls and reduced-motion support.
 
 = 2.0 =
 * Migrated from Animate On Scroll to Ultimate Scroll Animation Library.
