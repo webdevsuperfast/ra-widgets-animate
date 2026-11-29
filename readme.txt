@@ -4,47 +4,47 @@ Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.0
+Stable tag: 2.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Animate almost all of your widgets and blocks
-Enhance your WordPress site with smooth scroll-triggered animations for widgets and blocks.
 
 == Description ==
 
-RA Widgets Animate is a WordPress plugin that adds additional widget fields into existing widget forms using [Ultimate Scroll Animation Library](https://usal.dev) script to render animation. If you're using SiteOrigin Panels, the plugin also adds 'Animation' tab to Widget Styles. Gutenberg block editor support is now included starting from V2.
+RA Widgets Animate adds animation controls to existing WordPress widgets and SiteOrigin Panels Widget Styles using [Ultimate Scroll Animation Library](https://usal.dev). It also adds animation controls to Gutenberg blocks.
 
 <h3>Features</h3>
 
 * Animate almost all of your widgets and blocks
-* Ability to choose animation type
-* Ability to change easing time
-* Ability to change animation threshold
-* Ability to change animation duration
-* Ability to change animation delay
-* Ability to set animation once
-* Set global settings via plugin settings
+* Choose an animation type and configure easing, threshold, duration, delay, and one-time playback
+* Set global animation settings from the plugin settings page
 * Disable the bundled USAL script when another plugin or theme provides it
+* Respect visitors' reduced-motion preferences
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/ra-widgets-animate` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through 'Plugins' screen in WordPress.
+3. Configure global defaults under `Settings > RA Widgets Animate`, then add animations to individual widgets or blocks.
 
 == Frequently Asked Questions ==
 
 = Do I need to install SiteOrigin Panels to be able to use the animation? =
 
-No. The fields attach themselves to existing widgets on the classic Widgets screen. If you have SiteOrigin Panels installed, an Animation tab is added to SiteOrigin Panels Widget Styles. Starting from version 2.0, an Animation panel is also available within the WordPress block editor.
+No. The fields attach themselves to existing widgets on the classic Widgets screen. If you have SiteOrigin Panels installed, an Animation tab is added to SiteOrigin Panels Widget Styles. An Animation panel is also available within the WordPress block editor.
 
-= How can I set Ultimate Scroll Animation Library settings globally without having to edit each widgets?
+= How can I set Ultimate Scroll Animation Library settings globally without having to edit every widget? =
 
 You can set the global settings through `Settings > RA Widgets Animate > Global Settings`.
 
 = Can I disable the bundled Ultimate Scroll Animation Library script? =
 
 You can disable the bundled Ultimate Scroll Animation Library script through `Settings > RA Widgets Animate > Script Settings`. The existing USAL copy must expose `window.USAL` before this plugin configures it.
+
+= Does the plugin respect reduced-motion preferences? =
+
+Yes. When a visitor's device requests reduced motion, the plugin does not apply scroll animations.
 
 == Screenshots ==
 
@@ -56,10 +56,17 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 
 == Changelog ==
 
+= 2.1 =
+* Fixed frontend module loading when the bundled USAL script is disabled.
+* Fixed animation output for the first widget in each sidebar.
+* Fixed threshold output for widgets and SiteOrigin Panels.
+* Validated numeric settings and preserved custom animation types.
+* Added keyboard-accessible widget controls and reduced-motion support.
+
 = 2.0 =
 * Migrated from Animate On Scroll to Ultimate Scroll Animation Library.
 * Added Gutenberg block editor support.
-* Implemented WordPress coding standards.
+* Applied WordPress coding standards.
 
 = 1.1.9.1 =
 * Fixed undefined constant
@@ -130,8 +137,11 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 
 == Upgrade Notice ==
 
+= 2.1 =
+Fixed frontend module loading, animation and threshold output, numeric setting validation, keyboard-accessible controls, and reduced-motion support.
+
 = 2.0 =
-Added Gutenberg support, migrated from Animate On Scroll to Ultimate Scroll Animation Library, and applied WordPress coding standards.
+Added Gutenberg block editor support, migrated from Animate On Scroll to Ultimate Scroll Animation Library, and applied WordPress coding standards.
 
 = 1.1.9.1 =
 Fixed undefined constant, added missing js and css files.
