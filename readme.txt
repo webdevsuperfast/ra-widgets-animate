@@ -14,7 +14,7 @@ Animate almost all of your widgets and blocks
 
 RA Widgets Animate adds animation controls to existing WordPress widgets and SiteOrigin Panels Widget Styles using [Ultimate Scroll Animation Library](https://usal.dev). It also adds animation controls to Gutenberg blocks.
 
-<h3>Features</h3>
+### Features
 
 * Animate almost all of your widgets and blocks
 * Choose an animation type and configure easing, threshold, duration, delay, and one-time playback
