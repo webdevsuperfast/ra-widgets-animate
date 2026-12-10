@@ -3,7 +3,7 @@ Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.1
 Requires PHP: 7.2
 License: GPLv2 or later
