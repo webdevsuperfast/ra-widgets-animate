@@ -49,6 +49,14 @@ A: You can disable the bundled Ultimate Scroll Animation Library script through 
 
 ## Changelog
 
+2.1.1
+
+- Added the missing `Requires PHP` plugin header.
+- Added the plugin GPL license text and the MIT license notice for the bundled Ultimate Scroll Animation Library.
+- Documented the source repository in the readme.
+- Associated settings field labels with their inputs.
+- Excluded local development configuration files from the distributed package.
+
 2.1
 
 - Fixed frontend module loading when the bundled USAL script is disabled.
@@ -149,6 +157,24 @@ A: You can disable the bundled Ultimate Scroll Animation Library script through 
 - First release
 
 ## Upgrade Notice
+
+2.1.1
+
+- Metadata, licensing, packaging, and accessibility fixes. No functional changes.
+
+2.1
+
+- Fixed frontend module loading when the bundled USAL script is disabled.
+- Fixed animation output for the first widget in each sidebar.
+- Fixed threshold output for widgets and SiteOrigin Panels.
+- Validated numeric settings and preserved custom animation types.
+- Added keyboard-accessible widget controls and reduced-motion support.
+
+2.0
+
+- Migrated from Animate On Scroll to Ultimate Scroll Animation Library.
+- Added Gutenberg block editor support.
+- Applied WordPress coding standards.
 
 1.1.9.1
 

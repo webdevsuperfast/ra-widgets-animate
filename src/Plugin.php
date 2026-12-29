@@ -194,6 +194,7 @@ class Plugin {
 		);
 
 		foreach ( $fields as $field ) {
+			$field['label_for'] = $field['uid'];
 			add_settings_field(
 				$field['uid'],
 				$field['label'],

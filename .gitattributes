@@ -4,6 +4,8 @@
 /.vscode export-ignore
 /develop export-ignore
 /node_modules export-ignore
+/.phpactor.json export-ignore
+/.distignore export-ignore
 /vendor export-ignore
 /assets-branch export-ignore
 

@@ -4,9 +4,9 @@ Donate link: https://paypal.me/webdevsuperfast
 Tags: gutenberg-blocks, siteorigin-page-builder, animation, animate-on-scroll, gutenberg
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.1
+Stable tag: 2.1.1
 Requires PHP: 7.2
-License: GPLv2 or later
+License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Animate almost all of your widgets and blocks
 
@@ -46,6 +46,10 @@ You can disable the bundled Ultimate Scroll Animation Library script through `Se
 
 Yes. When a visitor's device requests reduced motion, the plugin does not apply scroll animations.
 
+== Development ==
+
+The JavaScript and CSS sources for this plugin are maintained in the `develop/` directory of the [source repository on GitHub](https://github.com/webdevsuperfast/ra-widgets-animate). The files under `admin/` and `public/` are generated from those sources with `npm run build` (esbuild); both minified and unminified output is included in this package for review.
+
 == Screenshots ==
 
 1. Animation options within the classic Widgets screen.
@@ -55,6 +59,13 @@ Yes. When a visitor's device requests reduced motion, the plugin does not apply 
 5. Animation tab inside the block editor.
 
 == Changelog ==
+
+= 2.1.1 =
+* Added the missing `Requires PHP` plugin header.
+* Added the plugin GPL license text and the MIT license notice for the bundled Ultimate Scroll Animation Library.
+* Documented the source repository in the readme.
+* Associated settings field labels with their inputs.
+* Excluded local development configuration files from the distributed package.
 
 = 2.1 =
 * Fixed frontend module loading when the bundled USAL script is disabled.
@@ -136,6 +147,9 @@ Yes. When a visitor's device requests reduced motion, the plugin does not apply 
 * First release
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+Metadata, licensing, packaging, and accessibility fixes. No functional changes.
 
 = 2.1 =
 Fixed frontend module loading, animation and threshold output, numeric setting validation, keyboard-accessible controls, and reduced-motion support.

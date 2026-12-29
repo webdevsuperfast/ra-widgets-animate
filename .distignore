@@ -1,6 +1,8 @@
 # Ignored Files & Folders
 
 /.wordpress-org
+/.phpactor.json
+/.vscode
 /AGENTS.md
 /skills-lock.json
 /.claude
