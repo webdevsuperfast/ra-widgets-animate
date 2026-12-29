@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -4 33 33" width="256" height="256" fill="none"><defs><linearGradient id="ki-ra19widgets19animate-loS-i66" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ADBBD5"></stop><stop offset="1" stop-color="#9EAECD"></stop></linearGradient><linearGradient id="ki-ra19widgets19animate-upS-i66" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8DFEB"></stop><stop offset="1" stop-color="#C1CBDF"></stop></linearGradient>
+  <filter id="ki-ra19widgets19animate-sh-i66" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2"></feGaussianBlur><feOffset dy="2" result="o"></feOffset>
+    <feColorMatrix in="o" type="matrix" values="0 0 0 0 0.655 0 0 0 0 0.714 0 0 0 0 0.82 0 0 0 0.21 0"></feColorMatrix>
+    <feMerge><feMergeNode></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+  </filter>
+  <filter id="ki-ra19widgets19animate-hi-i66" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"></feColorMatrix>
+    <feOffset in="a" dy="0.7"></feOffset><feGaussianBlur stdDeviation="0.35"></feGaussianBlur>
+    <feComposite in2="a" operator="arithmetic" k2="-1" k3="1"></feComposite>
+    <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"></feColorMatrix>
+    <feBlend in2="SourceGraphic" mode="overlay"></feBlend>
+  </filter><mask id="ki-ra19widgets19animate-ol-i66-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"></rect><path fill="#000" fill-rule="nonzero" d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z"></path></mask><mask id="ki-ra19widgets19animate-ol-i66-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"></rect><path fill="#000" fill-rule="nonzero" d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z"></path></mask></defs>
+      <g transform="translate(5.2 2.2)"><g filter="url(#ki-ra19widgets19animate-sh-i66)"><g filter="url(#ki-ra19widgets19animate-hi-i66)"><path d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z" fill="url(#ki-ra19widgets19animate-loS-i66)"></path></g></g><path d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z" mask="url(#ki-ra19widgets19animate-ol-i66-0)" stroke="#5D7198" fill="none" stroke-width="2"></path></g>
+      <g transform="translate(11.2 8)"><g filter="url(#ki-ra19widgets19animate-sh-i66)"><g filter="url(#ki-ra19widgets19animate-hi-i66)"><path d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z" fill="url(#ki-ra19widgets19animate-upS-i66)"></path></g></g><path d="M0 2.2Q0 0 2.2 0L12.4 0Q14.6 0 14.6 2.2L14.6 12.6Q14.6 14.8 12.4 14.8L2.2 14.8Q0 14.8 0 12.6Z" mask="url(#ki-ra19widgets19animate-ol-i66-1)" stroke="#5D7198" fill="none" stroke-width="2"></path>
+        <path d="M2.4 3.6Q2.4 2.4 3.6 2.4L6.2 2.4Q7.4 2.4 7.4 3.6L7.4 3.6Q7.4 4.8 6.2 4.8L3.6 4.8Q2.4 4.8 2.4 3.6Z" fill="#4A4B78"></path>
+        <path d="M3.4 12C6.2 11.9 8.4 8.2 10.8 6.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="#4A4B78"></path>
+        <path d="M10.081 5.324Q9.7 5 10.174 4.842L12.431 4.09Q13 3.9 12.896 4.491L12.487 6.808Q12.4 7.3 12.019 6.976Z" fill="#4A4B78"></path></g></svg>
